@@ -8,26 +8,162 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4fd8'/%3E%3Cpath d='M50 18v64M22 34h56M22 66h56' stroke='%23fff' stroke-width='8' fill='none'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231f4fd8'/%3E%3Cpath d='M50 18v64M22 34h56M22 66h56' stroke='%23fff' stroke-width='8' fill='none'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f4f1ea;--sf:#fff;--tx:#1b1d22;--mu:#6a6f7a;--ln:#dcd8cc;--A:#1f4fd8;--P:#14804a;--AP:#b36b00;--R:#c62828;--Ab:#e5ecff;--Pb:#def3e8;--APb:#fff0d6}
-[data-t=dark]{--bg:#15171c;--sf:#1f2229;--tx:#eceef2;--mu:#9aa0ac;--ln:#343843;--A:#7ea2ff;--P:#4fd08a;--AP:#ffb84d;--R:#ff6b6b;--Ab:#1d2a4d;--Pb:#143525;--APb:#40300f}
+:root{--bg:#f4f1ea;--sf:#fff;--zb:#f7f4ec;--hd:#ece7da;--tx:#1b1d22;--mu:#616672;--ln:#d6d0c0;--ln2:#b0a791;--A:#1f4fd8;--P:#14804a;--AP:#b36b00;--R:#c62828;--Ab:#e5ecff;--Pb:#def3e8;--APb:#fff0d6;--Rb:#fde8e8;--hl-bg:#fff19a;--hl-tx:#1b1d22;--yel-bg:#fff4b8;--yel-bd:#d49e00;--yel-tx:#1b1d22}
+[data-t=dark]{--bg:#15171c;--sf:#1e2128;--zb:#252933;--hd:#2c313d;--tx:#eceef2;--mu:#9ca3b0;--ln:#343a47;--ln2:#4e5668;--A:#80a5ff;--P:#52d18c;--AP:#ffba52;--R:#ff7070;--Ab:#1d2a4d;--Pb:#143525;--APb:#40300f;--Rb:#471f22;--hl-bg:#5a4912;--hl-tx:#fff5c4;--yel-bg:#3f320d;--yel-bd:#c49419;--yel-tx:#ffe9a6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:100vh;min-height:100dvh;font-variant-numeric:tabular-nums}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--ln)}
-header h1{margin:0;font-size:20px}main{padding:14px 14px calc(env(safe-area-inset-bottom) + 90px)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;min-height:54px;border:0;background:none;color:var(--mu);font:600 13px inherit;font-family:inherit}nav button.on{color:var(--A);box-shadow:inset 0 3px var(--A)}
-input,select,textarea{font-size:16px;width:100%;padding:11px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit}
-.btn{min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--tx);font:600 15px inherit;font-family:inherit}.btn.pri{background:var(--A);color:#fff;border-color:var(--A)}[data-t=dark] .btn.pri{color:#0b1020}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1}.chips{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.chips .btn{flex:none;min-height:38px;font-size:14px}.chips .btn.on{background:var(--tx);color:var(--bg)}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px;margin:8px 0}.mu{color:var(--mu);font-size:14px}
-.tag{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 7px;font-weight:700;font-size:13px}.tA{background:var(--Ab);color:var(--A)}.tP{background:var(--Pb);color:var(--P)}.tAP{background:var(--APb);color:var(--AP)}.tF{background:var(--ln);color:var(--tx)}
-.neg{color:var(--R)}.ok{color:var(--P);font-weight:700}.bad{color:var(--R);font-weight:700}.warn{background:var(--APb);color:var(--AP);padding:8px;border-radius:8px;font-size:14px;margin:8px 0}
+header{position:sticky;top:0;z-index:10;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+header h1{margin:0;font-size:20px}
+main{padding:14px 14px 14px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:54px;border:0;background:none;color:var(--mu);font:600 11px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button.on{color:var(--A);box-shadow:inset 0 3px var(--A)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+input,select,textarea{font-size:16px;width:100%;padding:10px 11px;border:1px solid var(--ln2);border-radius:10px;background:var(--sf);color:var(--tx);font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--A);outline-offset:-1px}
+.btn{min-height:44px;border:1px solid var(--ln2);border-radius:12px;background:var(--sf);color:var(--tx);font:600 14px inherit;font-family:inherit;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .08s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--A);color:#fff;border-color:var(--A);box-shadow:0 3px 10px rgba(31,79,216,.22)}
+[data-t=dark] .btn.pri{color:#0b1020}
+.btn.ic{min-width:36px;width:36px;min-height:36px;padding:0;border-radius:9px}
+.btn.dng{color:var(--R);border-color:var(--R);background:transparent}
+.btn.sm{min-height:36px;min-width:38px;padding:0 9px;font-size:13px;border-radius:9px}
+.btn svg{width:17px;height:17px;flex:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1;min-width:110px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:8px 0;padding-bottom:2px}
+.chips .btn{flex:none;min-height:38px;border-radius:20px;font-size:13px;padding:0 13px}
+.chips .btn.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.mu{color:var(--mu);font-size:13.5px}
+.tag{display:inline-block;min-width:30px;text-align:center;border-radius:6px;padding:1px 6px;font-weight:700;font-size:12px;line-height:1.45;white-space:nowrap}
+.tA{background:var(--Ab);color:var(--A)}.tP{background:var(--Pb);color:var(--P)}.tAP{background:var(--APb);color:var(--AP)}.tF{background:var(--hd);color:var(--tx)}
+.neg{color:var(--R)}.ok{color:var(--P);font-weight:700}.bad{color:var(--R);font-weight:700}
+.warn{background:var(--APb);color:var(--AP);padding:8px 10px;border-radius:10px;font-size:13.5px;margin:8px 0}
 .ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--ln)}.ln.h{font-weight:700;border-bottom:2px solid var(--tx)}.ln span:last-child{white-space:nowrap}
-details{border-top:1px solid var(--ln);padding:6px 0}summary{min-height:44px;display:flex;align-items:center;font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:96px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:600 15px inherit;font-family:inherit}.tile small{display:block;font-weight:400;color:var(--mu);margin-top:4px}.tile.off{opacity:.5}
+details{border-top:1px solid var(--ln);padding:6px 0}summary{min-height:42px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{min-height:96px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:600 15px inherit;font-family:inherit;cursor:pointer}.tile small{display:block;font-weight:400;color:var(--mu);margin-top:4px}.tile.off{opacity:.5}
 .big{font-size:22px;font-weight:700}
-table{border-collapse:collapse;font-size:14px;min-width:100%}th,td{padding:6px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}tr.tot td{font-weight:700;border-top:2px solid var(--tx)}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.st td:first-child,.st th:first-child{position:sticky;left:0;background:var(--sf);z-index:2;border-right:1px solid var(--ln);box-shadow:2px 0 6px rgba(0,0,0,.07)}.st thead th,.st tr:first-child th:first-child{z-index:3}.stl td{text-align:left;white-space:normal;min-width:70px}.tg{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--tx)}.td{padding:4px 6px}.td+.td{border-left:2px solid var(--tx)}.dh,.kh{text-align:center;font-weight:700;padding:2px}.dh{color:var(--A);background:var(--Ab)}.kh{color:var(--P);background:var(--Pb)}.tr{display:flex;justify-content:space-between;gap:6px;font-size:14px}.ac{text-decoration:underline dotted;cursor:pointer}.hl{background:#fff3a0!important;color:#000!important}.ans{width:96px;padding:6px;font-size:16px}.okc{border-color:var(--P)!important;background:var(--Pb)}.badc{border-color:var(--R)!important;background:var(--APb)}.totc{border:2px solid var(--tx)}nav button{font-size:12px}@media print{nav,header,.np,.chips{display:none!important}body{background:#fff;color:#000}main{padding:0}.card{break-inside:avoid}}main{padding-bottom:14px}.sig{text-align:center;color:var(--mu);font-size:12px;letter-spacing:.06em;padding:6px 0 calc(env(safe-area-inset-bottom) + 78px)}.btn{min-height:46px;border-radius:12px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,background .15s}.btn:active{transform:scale(.97)}.btn.pri{background:var(--A);color:#fff;border-color:var(--A);box-shadow:0 4px 12px rgba(31,79,216,.25)}.btn.ic{min-width:46px;padding:0}.btn.dng{color:var(--R);border-color:var(--R);background:transparent}.btn svg{width:18px;height:18px;flex:none}.chips .btn{min-height:40px;border-radius:20px}.card{border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}input,select,textarea{border-radius:10px}nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hint{border:0;padding:0;margin:4px 0}.hint summary{display:inline-flex;min-height:30px;width:30px;justify-content:center;border:1px solid var(--ln);border-radius:50%;color:var(--mu);font-weight:700}@media print{.sig{display:none}}.amt{width:96px;padding:8px;font-size:16px;text-align:right}.yel{background:#fff3b0!important;border-color:#e0b100!important;color:#000!important}.btn.sm{min-height:40px;min-width:44px;padding:0 10px}.jt td{white-space:normal;text-align:left;vertical-align:top}.jt select{min-width:120px;margin-bottom:4px}.jt input.tx{min-width:170px}.tgrid{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:640px){.tgrid{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.tgrid{grid-template-columns:repeat(3,1fr)}}@media print{.tgrid{grid-template-columns:repeat(3,1fr)}}.tcard{border:1px solid var(--tx);border-radius:10px;background:var(--sf);padding:8px;break-inside:avoid}.tcard .th{font-weight:700;margin-bottom:6px}.t2{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--tx)}.t2 .hd{text-align:center;font-weight:700;padding:3px;border-bottom:1px solid var(--tx)}.t2 .hd:first-child{color:var(--A)}.t2 .hd:last-child{color:var(--P)}.t2 .col{padding:4px 6px;min-height:40px}.t2 .col+.col,.t2 .hd+.hd{border-left:2px solid var(--tx)}.tl{display:flex;justify-content:space-between;gap:6px;font-size:14px}.tt{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tx);font-size:14px}.tt div{padding:4px 6px}.tt div+div{border-left:2px solid var(--tx)}.opn{cursor:pointer;text-decoration:underline dotted;font-weight:600}.osv th{text-align:center}.by{font-size:11px;color:var(--mu)}header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.stl td:first-child select{max-width:78px;padding:7px 4px;font-size:14px}.otbl td:nth-child(2){min-width:130px;max-width:190px}.osv td:first-child,.osv th:first-child{min-width:52px}.jt td:first-child{min-width:54px;white-space:nowrap}.jt select{min-width:110px;max-width:155px;padding:7px 6px;font-size:14px;margin-bottom:4px}.jt input.tx{min-width:160px;font-size:14px;padding:8px}.stale{background:var(--APb);color:var(--AP);padding:10px 12px;border-radius:10px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}.psumm{background:var(--Pb);color:var(--P);padding:10px 12px;border-radius:10px;margin:8px 0;font-size:14px;font-weight:600}.pwarn{background:var(--APb);color:var(--AP);padding:10px 12px;border-radius:10px;margin:8px 0;font-size:14px}.qjump{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.qjump .btn{min-height:38px;padding:0 12px;font-size:13px}@media(max-width:480px){.st th,.st td{padding:5px 4px;font-size:13px}.amt{width:82px;padding:6px 5px;font-size:14px}}</style></head><body>
-<header><h1 id="ttl">ТБУ РБ</h1><span class="by">by og mel · v12</span></header><main id="v"></main><footer class="sig">by og mel · v12</footer>
+.sig{text-align:center;color:var(--mu);font-size:12px;letter-spacing:.06em;padding:10px 0 calc(env(safe-area-inset-bottom) + 78px)}
+.by{font-size:11px;color:var(--mu)}
+.hint{border:0;padding:0;margin:6px 0}.hint summary{display:inline-flex;min-height:30px;width:30px;justify-content:center;border:1px solid var(--ln2);border-radius:50%;color:var(--mu);font-weight:700}
+.tg{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--tx)}.td{padding:4px 6px}.td+.td{border-left:2px solid var(--tx)}.dh,.kh{text-align:center;font-weight:700;padding:2px}.dh{color:var(--A);background:var(--Ab)}.kh{color:var(--P);background:var(--Pb)}.tr{display:flex;justify-content:space-between;gap:6px;font-size:14px}
+.ac{text-decoration:underline dotted;cursor:pointer}
+.hl{background:var(--hl-bg)!important;color:var(--hl-tx)!important}
+.hl td,.st tbody tr.hl td,.st tbody tr.hl td:first-child{background:var(--hl-bg)!important;color:var(--hl-tx)!important}
+.yel{background:var(--yel-bg)!important;border-color:var(--yel-bd)!important;color:var(--yel-tx)!important}
+.ans{width:96px;padding:6px;font-size:16px}.okc{border-color:var(--P)!important;background:var(--Pb)!important;color:var(--P)!important}.badc{border-color:var(--R)!important;background:var(--Rb)!important;color:var(--R)!important}.totc{border:2px solid var(--tx)}
+.amt{width:102px;padding:7px 8px;font-size:15px;text-align:right;font-variant-numeric:tabular-nums;border-radius:8px}
+/* ===== Таблицы: сетка, зебра, sticky-шапка и 1-й столбец ===== */
+.twhint{display:none;font-size:12px;color:var(--mu);margin:2px 2px 4px;align-items:center;gap:5px}
+.twhint.show{display:flex}
+.tw{overflow:auto;max-height:72vh;-webkit-overflow-scrolling:touch;border:1px solid var(--ln2);border-radius:10px;background:var(--sf);margin:4px 0 8px}
+table{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100%;width:max-content;background:var(--sf)}
+table th,table td{padding:7px 8px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);text-align:right;vertical-align:middle;white-space:nowrap}
+table th:last-child,table td:last-child{border-right:0}
+table thead th{position:sticky;top:0;z-index:4;background:var(--hd);color:var(--tx);font-weight:700;text-align:center;line-height:1.25;border-bottom:2px solid var(--tx);border-right:1px solid var(--ln2);padding:8px 7px;white-space:normal}
+table thead th:last-child{border-right:0}
+table thead tr:nth-child(2) th{top:var(--th1,34px);z-index:4}
+.st tbody tr:nth-child(even) td{background:var(--zb)}
+.st tbody td:first-child,.st thead th:first-child,.st tfoot td:first-child,.st tr.tot td:first-child{position:sticky;left:0;z-index:2;border-right:2px solid var(--ln2);background:var(--sf);box-shadow:2px 0 6px rgba(0,0,0,.06)}
+.st tbody tr:nth-child(even) td:first-child{background:var(--zb)}
+.st thead th:first-child{z-index:6;background:var(--hd)}
+.st tfoot td,.st tr.tot td,table tr.tot td{font-weight:700;border-top:2px solid var(--tx);border-bottom:0;background:var(--hd)!important;color:var(--tx)}
+.st tr.tot td:first-child,.st tfoot td:first-child{z-index:3;background:var(--hd)!important}
+.gb{border-left:2px solid var(--tx)!important}
+.ctr{text-align:center!important}
+.num{text-align:right!important;white-space:nowrap!important;font-variant-numeric:tabular-nums}
+.stl td{text-align:left;white-space:normal}
+.otbl td:first-child,.otbl th:first-child{min-width:86px;max-width:100px;text-align:center}
+.otbl td:first-child select{min-width:74px;max-width:90px;padding:6px 4px;font-size:13px}
+.otbl td:nth-child(2){min-width:170px;max-width:260px}
+.otbl td:nth-child(3){min-width:114px;text-align:right}
+.otbl td:nth-child(4),.otbl td:nth-child(5){min-width:86px;text-align:right}
+.otbl td:nth-child(6){width:48px;text-align:center}
+.osv td:first-child,.osv th:first-child{min-width:58px;text-align:center}
+.osv tbody td:not(:first-child),.osv tfoot td:not(:first-child),.osv tr.tot td:not(:first-child){min-width:76px;text-align:right}
+.btbl td:first-child,.btbl th:first-child{min-width:60px;text-align:center}
+.btbl td:nth-child(2){min-width:185px;max-width:300px;white-space:normal}
+.btbl td:nth-child(3),.btbl td:nth-child(4){min-width:104px;text-align:right}
+.ftbl td{min-width:130px;max-width:220px;white-space:normal;text-align:left;vertical-align:top}
+.ftbl td:first-child{min-width:120px;font-weight:600}
+/* ===== Журнал: таблица с многострочным textarea + карточки ===== */
+.jt td{white-space:normal;text-align:left;vertical-align:top}
+.jt td:first-child,.jt th:first-child{min-width:58px;text-align:center;white-space:nowrap}
+.jt td.opdesc{min-width:240px;max-width:380px}
+.jt td.opside{min-width:146px;max-width:195px}
+.jt td.opamt{min-width:118px;text-align:right}
+.jt select{min-width:122px;max-width:180px;padding:6px 6px;font-size:13px;margin-bottom:4px;border-radius:8px}
+textarea.tx{width:100%;min-height:44px;padding:8px 9px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;resize:none;overflow:hidden;display:block;border-radius:8px}
+.sline{display:flex;gap:4px;align-items:center;margin-bottom:4px}
+.sline select{flex:1;min-width:96px;margin-bottom:0!important}
+.sline .amt{width:76px;padding:6px;font-size:13px}
+.jcards{display:flex;flex-direction:column;gap:10px;margin:6px 0}
+.jcard{background:var(--sf);border:1px solid var(--ln2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.jcard.hl{background:var(--hl-bg)!important;color:var(--hl-tx)!important;border-color:var(--yel-bd)}
+.jcard .jh{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.jcard .jrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jcard .jlbl{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.jcard .jrow select{font-size:13px;padding:7px 6px;margin-bottom:0;border-radius:8px;min-width:0;max-width:none}
+.jcard .jamt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:8px}
+.jcard .jamt .amt{width:130px;font-size:16px}
+.jcard .jtotal{background:var(--hd);border:1px solid var(--ln2);border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;font-weight:700}
+@media(max-width:380px){.jcard .jrow{grid-template-columns:1fr}}
+/* ===== Т-счета ===== */
+.tgrid{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.tgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+.tcard{border:1px solid var(--tx);border-radius:10px;background:var(--sf);padding:8px;break-inside:avoid}
+.tcard .th{font-weight:700;margin-bottom:6px;font-size:14px}
+.t2{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--tx)}
+.t2 .hd{text-align:center;font-weight:700;padding:3px;border-bottom:1px solid var(--tx);font-size:13px}
+.t2 .hd:first-child{color:var(--A);background:var(--Ab)}.t2 .hd:last-child{color:var(--P);background:var(--Pb)}
+.t2 .col{padding:4px 6px;min-height:40px}.t2 .col+.col,.t2 .hd+.hd{border-left:2px solid var(--tx)}
+.tl{display:flex;justify-content:space-between;gap:6px;font-size:13.5px;padding:1px 0}
+.tt{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tx);font-size:13.5px}.tt div{padding:4px 6px}.tt div+div{border-left:2px solid var(--tx)}
+.opn{cursor:pointer;text-decoration:underline dotted;font-weight:700;color:var(--A)}
+.hl .opn,.hl .mu,.hl .jlbl{color:inherit;opacity:.88}
+/* ===== Уведомления, тост отмены, печать ===== */
+.stale{background:var(--APb);color:var(--AP);padding:10px 12px;border-radius:10px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.psumm{background:var(--Pb);color:var(--P);padding:10px 12px;border-radius:10px;margin:8px 0;font-size:13.5px;font-weight:600}
+.pwarn{background:var(--APb);color:var(--AP);padding:10px 12px;border-radius:10px;margin:8px 0;font-size:13.5px}
+.qjump{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.qjump .btn{min-height:36px;padding:0 11px;font-size:13px;border-radius:10px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 64px);z-index:50;background:var(--tx);color:var(--bg);border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 22px rgba(0,0,0,.32);font-size:13.5px;max-width:520px;margin:0 auto}
+.toast .btn{min-height:34px;padding:0 12px;background:var(--A);color:#fff;border:0;border-radius:8px;flex:none;font-size:13px}
+[data-t=dark] .toast .btn{color:#0b1020}
+.pr-only{display:none}
+@media(max-width:480px){table th,table td{padding:6px 5px;font-size:12.5px}.amt{width:84px;padding:6px 5px;font-size:14px}}
+@page{size:landscape;margin:10mm}
+@media print{
+ nav,header,.np,.chips,.sig,.toast,.twhint,.hint,.stale,.qjump{display:none!important}
+ body{background:#fff!important;color:#000!important;font-size:11px}
+ main{padding:0!important}
+ .card{break-inside:avoid;box-shadow:none!important;border-color:#999!important}
+ .tw{max-height:none!important;overflow:visible!important;border:1px solid #000!important;border-radius:0!important}
+ table,table.st{width:100%!important;min-width:0!important;font-size:10.5px!important}
+ table th,table td{position:static!important;box-shadow:none!important;border-color:#666!important;padding:4px 5px!important;white-space:normal!important;background:#fff!important;color:#000!important}
+ table thead th{background:#eee!important;color:#000!important;border-bottom:2px solid #000!important}
+ .st tbody tr:nth-child(even) td{background:#f6f6f6!important}
+ .st tr.tot td,.st tfoot td{background:#e8e8e8!important;border-top:2px solid #000!important}
+ .gb{border-left:2px solid #000!important}
+ textarea.tx{display:none!important}
+ .pr-only{display:block!important;white-space:pre-wrap!important;word-break:break-word!important}
+ .tgrid{grid-template-columns:repeat(3,1fr)!important}
+ .tcard{border-color:#000!important}
+ .jcard{break-inside:avoid;border-color:#666!important}
+ .opn{color:#000!important;text-decoration:none!important}
+ .tag{border:1px solid #888;background:#fff!important;color:#000!important}
+}
+
+/* v14 UI polish */
+html{scroll-behavior:smooth}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--A);outline-offset:1px}
+.tw::-webkit-scrollbar{height:6px;width:6px}
+.tw::-webkit-scrollbar-thumb{background:var(--ln2);border-radius:4px}
+.chips::-webkit-scrollbar{display:none}
+.chips{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+</style></head><body>
+<header><h1 id="ttl">ТБУ РБ</h1><span class="by">by og mel · v14</span></header><main id="v"></main><footer class="sig">by og mel · v14</footer>
 <nav><button data-k="s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Поиск</button><button data-k="x"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Таблицы</button><button data-k="t"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-4 2-4-2-3 2z"/></svg>Билеты</button><button data-k="c"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Расчёт</button><button data-k="g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Настройки</button></nav>
 <script>
 /* ===== хранилище ===== */
@@ -39,7 +175,7 @@ function save(){sv('tbu_s',S)}
 function theme(){document.documentElement.dataset.t=S.th;document.getElementById('tc').content=S.th=='dark'?'#15171c':'#f4f1ea'}
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fmt(n){if(!n)return'—';var s=Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return n<0?'<span class=neg>('+s+')</span>':s}
+function fmt(n){if(n==null||isNaN(n))return'—';var v=Math.round(n*100)/100;if(Math.abs(v)<0.005)return'—';var a=Math.abs(v),hk=Math.abs(a-Math.round(a))>0.004,p=(hk?a.toFixed(2):String(Math.round(a))).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');var s=p[0]+(p[1]?','+p[1]:'');return v<0?'<span class=neg>('+s+')</span>':s}
 /* ===== данные: план счетов (А/П/АП) ===== */
 var ACC=[['01','Основные средства','А','Основной'],['02','Амортизация ОС и НМА','П','Регулирующий'],['03','Доходные вложения в МЦ','А','Основной'],['04','Нематериальные активы','А','Основной'],['05','Амортизация НМА','П','Регулирующий'],['07','Оборудование к установке','А','Основной'],['08','Вложения в долгосрочные активы','А','Основной'],['10','Материалы','А','Основной'],['15','Заготовление и приобретение материалов','А','Операционный (калькуляционный)'],['16','Отклонение в стоимости материалов','АП','Регулирующий'],['18','НДС по приобретённым ценностям','А','Основной'],['20','Основное производство','А','Операционный (калькуляционный)'],['23','Вспомогательные производства','А','Операционный (собирательно-распред.)'],['25','Общепроизводственные расходы','А','Операционный (собирательно-распред.)'],['26','Общехозяйственные расходы','А','Операционный (собирательно-распред.)'],['28','Брак в производстве','А','Операционный (собирательно-распред.)'],['41','Товары','А','Основной'],['43','Готовая продукция','А','Основной'],['44','Расходы на реализацию','А','Операционный (собирательно-распред.)'],['45','Товары отгруженные','А','Основной'],['50','Касса','А','Основной'],['51','Расчётные счета','А','Основной'],['52','Валютные счета','А','Основной'],['55','Специальные счета в банках','А','Основной'],['57','Переводы в пути','А','Основной'],['58','Финансовые вложения','А','Основной'],['60','Расчёты с поставщиками и подрядчиками','АП','Основной'],['62','Расчёты с покупателями и заказчиками','АП','Основной'],['66','Расчёты по краткосрочным кредитам и займам','П','Основной'],['67','Расчёты по долгосрочным кредитам и займам','П','Основной'],['68','Расчёты по налогам и сборам','АП','Основной'],['69','Расчёты по соцстрахованию и обеспечению','АП','Основной'],['70','Расчёты с персоналом по оплате труда','П','Основной'],['71','Расчёты с подотчётными лицами','АП','Основной'],['73','Расчёты с персоналом по прочим операциям','АП','Основной'],['75/1','Расчёты по вкладам в УК','А','Основной'],['75/2','Расчёты по выплате доходов (дивидендов)','П','Основной'],['76','Расчёты с разными дебиторами и кредиторами','АП','Основной'],['76/5','Депонированная заработная плата','П','Основной'],['80','Уставный капитал','П','Основной'],['81','Собственные акции (доли)','А','Регулирующий'],['82','Резервный капитал','П','Основной'],['83','Добавочный капитал','П','Основной'],['84','Нераспределённая прибыль (непокрытый убыток)','АП','Основной'],['86','Целевое финансирование','П','Основной'],['90','Доходы и расходы по текущей деятельности','АП','Операционный (сопоставляющий)'],['90-7','Прочие доходы/расходы по текущей деятельности (субсчёт)','АП','Операционный (сопоставляющий)'],['91','Прочие доходы и расходы','АП','Операционный (сопоставляющий)'],['94','Недостачи и потери от порчи ценностей','А','Операционный (собирательно-распред.)'],['96','Резервы предстоящих платежей','П','Регулирующий'],['97','Расходы будущих периодов','А','Основной'],['98','Доходы будущих периодов','П','Основной'],['99','Прибыли и убытки','АП','Операционный (сопоставляющий)']];
 /* ===== 54 вопроса (краткие названия) + пометка «Дополнено к слайдам» ===== */
@@ -143,20 +279,20 @@ function vM3(m){S.j=S.j||[];S.op=S.op||[];
  var ks=Object.keys(T).sort(function(a,b){return parseFloat(a)-parseFloat(b)||(a>b?1:-1)}),tot=[0,0,0,0,0,0],body='';
  ks.forEach(function(n){var t=T[n],net=t.sd-t.sk+t.do-t.ko,cd=net>0?net:0,ck=net<0?-net:0;
   [t.sd,t.sk,t.do,t.ko,cd,ck].forEach(function(x,i){tot[i]+=x});
-  body+='<tr><td><b>'+n+'</b></td><td>'+fmt(t.sd)+'</td><td>'+fmt(t.sk)+'</td><td>'+fmt(t.do)+'</td><td>'+fmt(t.ko)+'</td><td>'+fmt(cd)+'</td><td>'+fmt(ck)+'</td></tr>'});
+  body+='<tr><td class=ctr><b>'+n+'</b></td><td class="num gb">'+fmt(t.sd)+'</td><td class=num>'+fmt(t.sk)+'</td><td class="num gb">'+fmt(t.do)+'</td><td class=num>'+fmt(t.ko)+'</td><td class="num gb">'+fmt(cd)+'</td><td class=num>'+fmt(ck)+'</td></tr>'});
  var c1=tN2(tot[0])==tN2(tot[1]),c2=tN2(tot[2])==tN2(tot[3]),c3=tN2(tot[4])==tN2(tot[5]);
  m.innerHTML='<button class=btn onclick="go(\'c\')">‹ Модули</button><div class=row><button class="btn pri" id=ld>Загрузить учебный пример</button><button class=btn id=clr>Очистить</button></div>'+
  '<div class=card><b>Начальное сальдо</b><div class=row><select id=oa>'+accOpts()+'</select><select id=os><option>Д</option><option>К</option></select><input id=ov inputmode=decimal placeholder="Сумма"><button class=btn id=oadd>Добавить</button></div>'+S.op.map(function(o){return '<span class="tag '+(o.s=='Д'?'tA':'tP')+'">'+o.a+' '+o.s+' '+fmt(o.v)+'</span> '}).join('')+'</div>'+
  '<div class=card><b>Журнал операций</b><div class=row><select id=jd>'+accOpts()+'</select><select id=jk>'+accOpts('51')+'</select></div><div class=row><input id=jt placeholder="Содержание"><input id=jv inputmode=decimal placeholder="Сумма"></div><button class="btn pri" style="width:100%" id=jadd>Добавить проводку</button>'+
  S.j.map(function(e,i){return '<div class=ln><span>'+(i+1)+'. '+esc(e.t||'')+' <span class="tag tA">Дт '+e.dt+'</span> <span class="tag tP">Кт '+e.kt+'</span></span><span>'+fmt(e.v)+' <button class="btn ic dng" data-d="'+i+'">'+ICD+'</button></span></div>'}).join('')+'</div>'+
- '<div class=card><b>ОСВ</b><div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><tr><th>Сч.</th><th>Сн Дт</th><th>Сн Кт</th><th>ДО</th><th>КО</th><th>Ск Дт</th><th>Ск Кт</th></tr>'+body+'<tr class=tot><td>Итого</td>'+tot.map(function(x){return '<td>'+fmt(x)+'</td>'}).join('')+'</tr></table></div>'+
+ '<div class=card><b>ОСВ</b>'+twHint()+'<div class=tw><table class="st osv"><thead><tr><th>Сч.</th><th class=gb>Сн Дт</th><th>Сн Кт</th><th class=gb>ДО</th><th>КО</th><th class=gb>Ск Дт</th><th>Ск Кт</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr class=tot><td>Итого</td>'+tot.map(function(x,i){return '<td class="num'+(i%2==0?' gb':'')+'">'+fmt(x)+'</td>'}).join('')+'</tr></tfoot></table></div>'+
  '<div class="'+(c1&&c2&&c3?'ok':'bad')+'">Сн Дт = Сн Кт: '+(c1?'да':'нет')+'; ДО = КО: '+(c2?'да':'нет')+'; Ск Дт = Ск Кт: '+(c3?'да':'нет')+'</div><div class=mu>Т-счёт: Ск = Сн + ДО − КО для активных, Сн + КО − ДО для пассивных; здесь по АП счетам выводится свёрнутое сальдо (для развёрнутого нужен аналитический учёт по контрагентам).</div></div>'+
  '<details class=card><summary>Т-счета</summary>'+ks.map(function(n){var t=T[n];return '<div class=ln><span><b>'+n+'</b> '+tg(accT(n))+'</span><span>Дт: '+fmt(t.sd+t.do)+' | Кт: '+fmt(t.sk+t.ko)+'</span></div>'}).join('')+'</details>';
  $('oadd').onclick=function(){var v=pn($('ov').value);if(v>0){S.op.push({a:$('oa').value,s:$('os').value,v:v});save();vM3(m)}};
  $('jadd').onclick=function(){var v=pn($('jv').value);if(v>0&&$('jd').value!=$('jk').value){S.j.push({t:$('jt').value,dt:$('jd').value,kt:$('jk').value,v:v});save();vM3(m)}};
  m.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){S.j.splice(+b.dataset.d,1);save();vM3(m)}});
  $('clr').onclick=function(){S.j=[];S.op=[];save();vM3(m)};
- $('ld').onclick=function(){S.op=[{a:'51',s:'Д',v:10000},{a:'80',s:'К',v:10000}];S.j=[{t:'Поступили материалы',dt:'10',kt:'60',v:3000},{t:'Оплачено поставщику',dt:'60',kt:'51',v:3000},{t:'Отпущено в производство',dt:'20',kt:'10',v:1000}];save();vM3(m)}}
+ $('ld').onclick=function(){S.op=[{a:'51',s:'Д',v:10000},{a:'80',s:'К',v:10000}];S.j=[{t:'Поступили материалы',dt:'10',kt:'60',v:3000},{t:'Оплачено поставщику',dt:'60',kt:'51',v:3000},{t:'Отпущено в производство',dt:'20',kt:'10',v:1000}];save();vM3(m)};syncTables()}
 /* ===== Модуль 7: помощник исправления ошибок ===== */
 var ERR=[['Справка о доходах: 19 420 000 вместо 19 240 000',1],['Материалы 200 000 записаны как 20 000',2],['Материалы 300 000 записаны как 3 000 000',3],['Командировка 320: Дт 70 вместо Дт 71',4]],erk=0,er3='rev';
 function vM7(m){var k=erk,h;
@@ -249,10 +385,10 @@ function s6i(s){var st=S.std=='126';S.iv=S.iv||INV.map(function(r){return[r[0],r
   $('o').innerHTML=h+'<div class="ln h"><span>Итого разница (факт − учёт)</span><span>'+fmt(tot)+'</span></div><div class=warn>Нюанс: если излишек вызван ошибкой оприходования, его не относят на 90-7 или 91, а исправляют первичную запись.</div>'})}
 /* ===== Модуль 7: справочник регистров; Модуль 8: учётная политика ===== */
 function vM7r(m){var R=[['Мемориально-ордерная','Мемориальные ордера, книга регистрации ордеров, Главная книга','Хронологическая и систематическая записи ведутся раздельно','Организации разного размера','Универсальна, проста по логике','Дублирование записей, высокая трудоёмкость'],['Журнально-ордерная','Журналы-ордера, ведомости, Главная книга','Хронологическая и систематическая записи совмещены, учёт по кредиту счёта','Средние и крупные организации','Меньше дублирования, готовые обороты','Сложна, нужна квалификация'],['Упрощённая','Книги учёта, журнал операций','Сокращённый набор регистров','Малый бизнес','Мало регистров, легко вести','Ограниченный внутренний контроль'],['Компьютерная','Электронные регистры и базы данных','Автоматическая обработка','Любые организации','Скорость, меньше ошибок вычислений','Зависимость от программы, защита данных'],['Журнал-главная','Один регистр вместо журнала и Главной книги','Совмещает журнал операций и Главную книгу','Небольшие организации','Одна запись вместо двух','Подходит при малом числе операций']];
- m.innerHTML='<button class=btn onclick="go(\'c\',\'m7\')">‹ Ошибки и касса</button><div class=card><b>Формы бухгалтерского учёта</b><div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><tr><th>Форма</th><th>Регистры</th><th>Принцип записи</th><th>Кому подходит</th><th>Плюсы</th><th>Минусы</th></tr>'+R.map(function(r){return '<tr>'+r.map(function(c){return '<td style="white-space:normal;text-align:left;min-width:120px">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table></div></div>'+
+ m.innerHTML='<button class=btn onclick="go(\'c\',\'m7\')">‹ Ошибки и касса</button><div class=card><b>Формы бухгалтерского учёта</b>'+twHint()+'<div class=tw><table class="st stl ftbl"><thead><tr><th>Форма</th><th>Регистры</th><th>Принцип записи</th><th>Кому подходит</th><th>Плюсы</th><th>Минусы</th></tr></thead><tbody>'+R.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>'+
  '<div class=card><b>Обязательные элементы регистра</b><div class=mu>Название, дата начала и окончания ведения, ФИО и подписи ответственных лиц.</div></div>'+
  '<details class=card><summary>5 признаков классификации регистров</summary><div class=mu>По внешнему виду (книги, карточки, свободные листы), по назначению (хронологические, систематические, комбинированные), по степени обобщения (синтетические, аналитические, комбинированные), по продолжительности использования (постоянные и временные), по степени унификации (типовые и нетиповые).</div></details>'+
- '<details class=card><summary>5 приёмов обнаружения ошибок</summary><div class=mu>Повторная сверка записей, сверка ОСВ аналитического и синтетического учёта, метод контрольных чисел, встречная проверка копий документов, инвентаризация.</div></details>'}
+ '<details class=card><summary>5 приёмов обнаружения ошибок</summary><div class=mu>Повторная сверка записей, сверка ОСВ аналитического и синтетического учёта, метод контрольных чисел, встречная проверка копий документов, инвентаризация.</div></details>';syncTables()}
 function vM8(m){var P=S.pol||{org:'ООО «Пример»',head:'Иванов И.И.',chief:'Петрова А.В.',date:'',pud:'унифицированные формы',ocen:'по фактической себестоимости',gr:'по Типовому плану счетов',frm:'журнально-ордерная',out:'нет'};
  var F=[['org','Организация'],['head','Руководитель'],['chief','Главный бухгалтер'],['date','Дата приказа'],['pud','Формы первичных документов'],['ocen','Виды оценки'],['gr','Группировка и обобщение'],['frm','Форма бухучёта']];
  m.innerHTML='<button class=btn onclick="go(\'c\')">‹ Модули</button><div class=card>'+F.map(function(f){return '<label>'+f[1]+'<input id=p_'+f[0]+' value="'+esc(P[f[0]])+'"></label>'}).join('')+'<div class=mu>Инвентаризация и ставки берутся из настроек.</div></div><div class=card><pre id=tx style="white-space:pre-wrap;font:inherit;margin:0"></pre></div><div class=row><button class="btn pri" id=cp>Копировать</button><button class=btn id=ex>Экспорт policy_config.json</button></div><textarea id=im rows=3 placeholder="Вставьте policy_config.json"></textarea><button class=btn id=imp>Импорт</button>'+
@@ -330,7 +466,13 @@ function qbtn(i){var k=QM[i+1];return k?'<button class="btn pri" style="width:10
 /* ===== Вкладка «Таблицы» (формат Темы 4, часть 3) ===== */
 var ICD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
 function hint(t){return '<details class=hint><summary>?</summary><div class=mu>'+t+'</div></details>'}
-var TB2=ld('tbu_t2',{raw:'',pr:'',sn:[],ops:[],sk:[],sec:'u',bs:'sk',b02:'gross',dash:1,zacc:0,hl:0,msg:''}),CUR=null;
+var TB2=ld('tbu_t2',{raw:'',pr:'',sn:[],ops:[],sk:[],sec:'u',bs:'sk',b02:'gross',dash:1,zacc:0,hl:0,msg:'',jv:'auto'}),CUR=null,toastT=null,lastCardMode=null;
+function twHint(){return '<div class=twhint>⇄ Листайте таблицу вбок</div>'}
+function autoGrow(el){if(!el)return;el.style.height='auto';if(el.scrollHeight>0)el.style.height=Math.max(44,el.scrollHeight)+'px'}
+function jUseCards(){var m=TB2.jv||'auto';return m=='card'||(m=='auto'&&window.innerWidth<640)}
+function syncTables(){document.querySelectorAll('textarea.tx').forEach(autoGrow);document.querySelectorAll('.tw').forEach(function(tw){var p=tw.previousElementSibling;if(p&&p.classList.contains('twhint'))p.classList.toggle('show',tw.scrollWidth>tw.clientWidth+2);var tb=tw.querySelector('table'),r1=tb&&tb.querySelector('thead tr:first-child'),r2=tb&&tb.querySelector('thead tr:nth-child(2)');if(tb&&r1&&r2&&r1.offsetHeight>0)tb.style.setProperty('--th1',r1.offsetHeight+'px')})}
+function hideToast(){if(toastT){clearTimeout(toastT);toastT=null}var el=$('toast');if(el&&el.parentNode)el.parentNode.removeChild(el)}
+function showToast(msg,onUndo){hideToast();var d=document.createElement('div');d.id='toast';d.className='toast np';d.innerHTML='<span>'+esc(msg)+'</span>'+(onUndo?'<button class=btn id=toast-u>Отменить</button>':'');document.body.appendChild(d);if(onUndo)$('toast-u').onclick=function(){hideToast();onUndo()};toastT=setTimeout(hideToast,6000)}
 function t2s(){sv('tbu_t2',TB2)}
 function tN2(x){return Math.round(x*100)/100}
 function pn(x){var v=parseFloat(String(x).replace(/[\s\u00a0]/g,'').replace(',','.'));return isNaN(v)?0:v}
@@ -601,18 +743,26 @@ function parseSummary(){if(!TB2.sn.length&&!TB2.ops.length)return TB2.msg?'<div 
 function xU2(){return '<textarea id=raw rows=10 placeholder="Вставьте любое условие целиком из Word, PDF или чата — остатки и операции разберутся автоматически.">'+esc(TB2.raw)+'</textarea><div class=row><button class="btn pri" data-k="pgo">Разобрать условие</button><button class="btn dng" data-k="clr">Очистить</button></div><div class=row><button class=btn data-k="ex1">Пример: вариант 1</button><button class=btn data-k="ex2">Пример: вариант 2</button></div>'+(isStale()?'<div class=stale><span>Текст изменён — нажмите «Разобрать условие», чтобы обновить таблицы.</span></div>':'')+parseSummary()+hint('Поддерживаются любые формулировки: «1) долг предприятия подотчетному лицу 500 руб.;», «уставный фонд», «здание и оборудование», авансовый отчёт, дооценка/уценка ОС, зарплата, налоги, ФСЗН, кредиты, материалы и явные «Дт 10 Кт 71».')}
 /* --- Остатки --- */
 function totS(){var T=0,D=0,K=0;TB2.sn.forEach(function(r){T+=r.v;if(r.s=='д')D+=r.v;else K+=r.v});return[T,D,K]}
-function xO2(){var t=totS(),h='<div class=tw><table class="st stl otbl"><tr><th>№ счета</th><th>Наименование синтетического счета</th><th>Сумма, руб.</th><th>Дебет</th><th>Кредит</th><th></th></tr>',rows=[];
- TB2.sn.forEach(function(r,i){var nm=r.a?acn(r.a):(r.nm||'—');h+='<tr><td>'+aSel(r.a,'data-k="sa" data-i="'+i+'"')+'</td><td>'+esc(nm)+(r.a?'':' <span class="tag tAP">укажите счёт</span>')+'</td><td><input class=amt inputmode=decimal data-k="sv" data-i="'+i+'" value="'+(r.v||'')+'"></td><td>'+(r.s=='д'?'<b data-sv="'+i+'">'+fmt(r.v)+'</b>':'<button class="btn sm" data-k="ss" data-i="'+i+'" data-s="д">Дт</button>')+'</td><td>'+(r.s=='к'?'<b data-sv="'+i+'">'+fmt(r.v)+'</b>':'<button class="btn sm" data-k="ss" data-i="'+i+'" data-s="к">Кт</button>')+'</td><td><button class="btn sm ic dng" data-k="sd" data-i="'+i+'">'+ICD+'</button></td></tr>';rows.push([r.a,nm,String(r.v),r.s=='д'?String(r.v):'',r.s=='к'?String(r.v):''])});
- h+='<tr class=tot><td>Итого</td><td></td><td id=sT>'+fmt(t[0])+'</td><td id=sD>'+fmt(t[1])+'</td><td id=sK>'+fmt(t[2])+'</td><td></td></tr></table></div>';rows.push(['Итого','',String(t[0]),String(t[1]),String(t[2])]);CUR={n:'ostatki',h:['№ счета','Наименование синтетического счета','Сумма, руб.','Дебет','Кредит'],r:rows};
+function xO2(){var t=totS(),h=twHint()+'<div class=tw><table class="st stl otbl"><thead><tr><th>№ счета</th><th>Наименование синтетического счета</th><th>Сумма, руб.</th><th class=gb>Дебет</th><th>Кредит</th><th></th></tr></thead><tbody>',rows=[];
+ TB2.sn.forEach(function(r,i){var nm=r.a?acn(r.a):(r.nm||'—');h+='<tr><td class=ctr>'+aSel(r.a,'data-k="sa" data-i="'+i+'"')+'</td><td>'+esc(nm)+(r.a?'':' <span class="tag tAP">укажите счёт</span>')+'</td><td class=num><input class=amt inputmode=decimal data-k="sv" data-i="'+i+'" value="'+(r.v||'')+'"></td><td class="gb '+(r.s=='д'?'num':'ctr')+'">'+(r.s=='д'?'<b data-sv="'+i+'">'+fmt(r.v)+'</b>':'<button class="btn sm" data-k="ss" data-i="'+i+'" data-s="д">Дт</button>')+'</td><td class="'+(r.s=='к'?'num':'ctr')+'">'+(r.s=='к'?'<b data-sv="'+i+'">'+fmt(r.v)+'</b>':'<button class="btn sm" data-k="ss" data-i="'+i+'" data-s="к">Кт</button>')+'</td><td class=ctr><button class="btn sm ic dng" title="Удалить строку" data-k="sd" data-i="'+i+'">'+ICD+'</button></td></tr>';rows.push([r.a,nm,String(r.v),r.s=='д'?String(r.v):'',r.s=='к'?String(r.v):''])});
+ h+='</tbody><tfoot><tr class=tot><td class=ctr>Итого</td><td></td><td class=num id=sT>'+fmt(t[0])+'</td><td class="num gb" id=sD>'+fmt(t[1])+'</td><td class=num id=sK>'+fmt(t[2])+'</td><td></td></tr></tfoot></table></div>';rows.push(['Итого','',String(t[0]),String(t[1]),String(t[2])]);CUR={n:'ostatki',h:['№ счета','Наименование синтетического счета','Сумма, руб.','Дебет','Кредит'],r:rows};
  return h+'<div class=row><button class=btn data-k="sadd">+ Строка</button></div><div id=sEq class="'+(tN2(t[1])==tN2(t[2])?'ok':'bad')+'">Σ Дт = Σ Кт: '+fmt(t[1])+' / '+fmt(t[2])+'</div>'}
 function updS(){var t=totS();$('sT').innerHTML=fmt(t[0]);$('sD').innerHTML=fmt(t[1]);$('sK').innerHTML=fmt(t[2]);var e=$('sEq');e.className=tN2(t[1])==tN2(t[2])?'ok':'bad';e.innerHTML='Σ Дт = Σ Кт: '+fmt(t[1])+' / '+fmt(t[2])}
 /* --- Журнал --- */
 function opStatusHtml(o,i,R){var cx=isCx(o),ok=op2ok(o),sm=opSums(o);if(ok)return '';if(!cx){if(!(o.v>0))return '<div class=mu>Укажите сумму'+(R.hint[i]?'<br>'+esc(R.hint[i]):'')+'</div>';return '<div class=mu>Выберите счета Дт и Кт</div>'}if(Math.abs(sm[0]-sm[1])>=0.005)return '<div class=bad>Σ Дт ≠ Σ Кт ('+fp(sm[0])+' / '+fp(sm[1])+')</div>';if(!(sm[0]>0))return '<div class=mu>Укажите суммы'+(R.hint[i]?'<br>'+esc(R.hint[i]):'')+'</div>';return '<div class=mu>Выберите счета Дт и Кт</div>'}
-function sideCell(o,i,sd){var L=o[sd],showAmt=isCx(o),canRm=L.length>1;return L.map(function(x,j){return '<div>'+aSel(x.a,'data-k="oa" data-i="'+i+'" data-s="'+sd+'" data-j="'+j+'"')+(showAmt?'<input class=amt inputmode=decimal data-k="olv" data-i="'+i+'" data-s="'+sd+'" data-j="'+j+'" placeholder="0" value="'+(x.v||'')+'">':'')+(canRm?'<button class="btn sm ic dng" data-k="orm" data-i="'+i+'" data-s="'+sd+'" data-j="'+j+'">'+ICD+'</button>':'')+'</div>'}).join('')+'<button class="btn sm" data-k="oplus" data-i="'+i+'" data-s="'+sd+'">+</button>'}
-function xJ2(R){var h='<div class=tw><table class="st stl jt"><tr><th>№ операции</th><th>Содержание операции</th><th>Дебет</th><th>Кредит</th><th>Сумма, руб.</th></tr>';
- TB2.ops.forEach(function(o,i){var cx=isCx(o),ok=op2ok(o),unk=!ok&&!cx&&!(o.v>0);
-  h+='<tr><td><span class=opn data-op="'+(i+1)+'">'+(i+1)+'.</span> <button class="btn sm ic dng" data-k="odel" data-i="'+i+'">'+ICD+'</button></td><td><input class=tx data-k="ot" data-i="'+i+'" value="'+esc(o.t)+'">'+(o.chk?'<div><span class="tag tAP">Проверь счёт</span></div>':'')+'</td><td>'+sideCell(o,i,'dr')+'</td><td>'+sideCell(o,i,'cr')+'</td><td>'+(cx?'<b id="jv-'+i+'">'+opAmtHtml(o)+'</b>':'<input class="amt'+(unk?' yel':'')+'" inputmode=decimal data-k="ov" data-i="'+i+'" placeholder="?" value="'+(o.v||'')+'">')+'<div data-jst="'+i+'">'+opStatusHtml(o,i,R)+'</div></td></tr>'});
- h+='<tr class=tot><td>Итого</td><td></td><td></td><td></td><td id=jtot>'+fmt(R.jt)+'</td></tr></table></div><div class=row><button class=btn data-k="oadd">+ Операция</button></div>';CUR=buildCur('j');return h}
+function sideCell(o,i,sd){var L=o[sd],showAmt=isCx(o),canRm=L.length>1;return L.map(function(x,j){return '<div class=sline>'+aSel(x.a,'data-k="oa" data-i="'+i+'" data-s="'+sd+'" data-j="'+j+'"')+(showAmt?'<input class=amt inputmode=decimal data-k="olv" data-i="'+i+'" data-s="'+sd+'" data-j="'+j+'" placeholder="0" value="'+(x.v||'')+'">':'')+(canRm?'<button class="btn sm ic dng" title="Убрать счёт" data-k="orm" data-i="'+i+'" data-s="'+sd+'" data-j="'+j+'">'+ICD+'</button>':'')+'</div>'}).join('')+'<button class="btn sm" data-k="oplus" data-i="'+i+'" data-s="'+sd+'">+</button>'}
+function xJ2(R){var cards=jUseCards();lastCardMode=cards;var h=seg2('jv',[['auto','Авто'],['tbl','Таблица'],['card','Карточки']],TB2.jv||'auto');
+ if(cards){h+='<div class=jcards>';TB2.ops.forEach(function(o,i){var cx=isCx(o),ok=op2ok(o),unk=!ok&&!cx&&!(o.v>0);
+  h+='<div class=jcard><div class=jh><span><span class=opn data-op="'+(i+1)+'">Операция '+(i+1)+'</span>'+(o.chk?' <span class="tag tAP">Проверь счёт</span>':'')+'</span><button class="btn sm ic dng" title="Удалить операцию" data-k="odel" data-i="'+i+'">'+ICD+'</button></div>'+
+  '<div><textarea class=tx rows=1 placeholder="Содержание операции" data-k="ot" data-i="'+i+'">'+esc(o.t)+'</textarea><div class=pr-only>'+esc(o.t)+'</div></div>'+
+  '<div class=jrow><div><div class=jlbl>Дебет</div>'+sideCell(o,i,'dr')+'</div><div><div class=jlbl>Кредит</div>'+sideCell(o,i,'cr')+'</div></div>'+
+  '<div class=jamt><div class=jlbl>Сумма, руб.</div>'+(cx?'<b id="jv-'+i+'">'+opAmtHtml(o)+'</b>':'<input class="amt'+(unk?' yel':'')+'" inputmode=decimal data-k="ov" data-i="'+i+'" placeholder="?" value="'+(o.v||'')+'">')+'</div><div data-jst="'+i+'">'+opStatusHtml(o,i,R)+'</div></div>'});
+  h+='<div class=jcard><div class=jtotal><span>Итого по журналу</span><span id=jtot>'+fmt(R.jt)+'</span></div></div></div>'}
+ else{h+=twHint()+'<div class=tw><table class="st stl jt"><thead><tr><th>№ оп.</th><th>Содержание операции</th><th class=gb>Дебет</th><th>Кредит</th><th class=gb>Сумма, руб.</th></tr></thead><tbody>';
+  TB2.ops.forEach(function(o,i){var cx=isCx(o),ok=op2ok(o),unk=!ok&&!cx&&!(o.v>0);
+   h+='<tr><td class=ctr><span class=opn data-op="'+(i+1)+'">'+(i+1)+'.</span><div style="margin-top:4px"><button class="btn sm ic dng" title="Удалить операцию" data-k="odel" data-i="'+i+'">'+ICD+'</button></div></td><td class=opdesc><textarea class=tx rows=1 placeholder="Содержание операции" data-k="ot" data-i="'+i+'">'+esc(o.t)+'</textarea><div class=pr-only>'+esc(o.t)+'</div>'+(o.chk?'<div style="margin-top:4px"><span class="tag tAP">Проверь счёт</span></div>':'')+'</td><td class="opside gb">'+sideCell(o,i,'dr')+'</td><td class=opside>'+sideCell(o,i,'cr')+'</td><td class="opamt gb">'+(cx?'<b id="jv-'+i+'">'+opAmtHtml(o)+'</b>':'<input class="amt'+(unk?' yel':'')+'" inputmode=decimal data-k="ov" data-i="'+i+'" placeholder="?" value="'+(o.v||'')+'">')+'<div data-jst="'+i+'">'+opStatusHtml(o,i,R)+'</div></td></tr>'});
+  h+='</tbody><tfoot><tr class=tot><td class=ctr>Итого</td><td></td><td class=gb></td><td></td><td class="num gb" id=jtot>'+fmt(R.jt)+'</td></tr></tfoot></table></div>'}
+ h+='<div class=row><button class=btn data-k="oadd">+ Операция</button></div>';CUR=buildCur('j');return h}
 /* --- Счета (Т-счета) --- */
 function xS2(R){var h='<div class=tgrid>',rows=[];
  R.ks.forEach(function(a){var x=R.a[a],ty=accTy(a),s0=n0(x),s1=n1(x),dl='',kl='',ln=function(l){return '<div class=tl><span><span class=opn data-op="'+l.n+'">'+l.n+')</span> <span class=mu>'+esc(l.c)+'</span></span><span>'+fmt(l.v)+'</span></div>'};
@@ -625,9 +775,9 @@ function xS2(R){var h='<div class=tgrid>',rows=[];
   rows.push([a,acn(a),String(s0>0?s0:''),String(s0<0?-s0:''),String(x.do),String(x.ko),String(s1>0?s1:''),String(s1<0?-s1:'')])});
  CUR={n:'scheta',h:['Счёт','Название','Сн Дт','Сн Кт','Оборот Дт','Оборот Кт','Ск Дт','Ск Кт'],r:rows};return h+'</div>'+(R.ks.length?'':'<div class=mu>Нет данных.</div>')}
 /* --- ОСВ --- */
-function xV2(R){var T=[0,0,0,0,0,0],rows=[],h=seg2('dash',[[1,'Нули: —'],[0,'Нули: пусто']],TB2.dash)+'<div class=tw><table class="st osv"><thead><tr><th rowspan="2">№ синт. счета</th><th colspan="2">Сальдо на начало месяца</th><th colspan="2">Обороты за месяц</th><th colspan="2">Сальдо на конец месяца</th></tr><tr><th>Д</th><th>К</th><th>Д</th><th>К</th><th>Д</th><th>К</th></tr></thead><tbody>';
- R.ks.forEach(function(a){var x=R.a[a],s0=n0(x),s1=n1(x),v=[s0>0?s0:0,s0<0?-s0:0,x.do,x.ko,s1>0?s1:0,s1<0?-s1:0];v.forEach(function(q,i){T[i]+=q});h+='<tr><td><b>'+esc(a)+'</b></td>'+v.map(function(q){return '<td>'+cN(q)+'</td>'}).join('')+'</tr>';rows.push([a].concat(v.map(String)))});
- h+='<tr class=tot><td>Итого</td>'+T.map(function(q){return '<td>'+cN(q)+'</td>'}).join('')+'</tr></tbody></table></div>';rows.push(['Итого'].concat(T.map(String)));
+function xV2(R){var T=[0,0,0,0,0,0],rows=[],h=seg2('dash',[[1,'Нули: —'],[0,'Нули: пусто']],TB2.dash)+twHint()+'<div class=tw><table class="st osv"><thead><tr><th rowspan="2">№ синт. счета</th><th colspan="2" class=gb>Сальдо на начало месяца</th><th colspan="2" class=gb>Обороты за месяц</th><th colspan="2" class=gb>Сальдо на конец месяца</th></tr><tr><th class=gb>Д</th><th>К</th><th class=gb>Д</th><th>К</th><th class=gb>Д</th><th>К</th></tr></thead><tbody>';
+ R.ks.forEach(function(a){var x=R.a[a],s0=n0(x),s1=n1(x),v=[s0>0?s0:0,s0<0?-s0:0,x.do,x.ko,s1>0?s1:0,s1<0?-s1:0];v.forEach(function(q,i){T[i]+=q});h+='<tr><td class=ctr><b>'+esc(a)+'</b></td>'+v.map(function(q,i){return '<td class="num'+(i%2==0?' gb':'')+'">'+cN(q)+'</td>'}).join('')+'</tr>';rows.push([a].concat(v.map(String)))});
+ h+='</tbody><tfoot><tr class=tot><td class=ctr>Итого</td>'+T.map(function(q,i){return '<td class="num'+(i%2==0?' gb':'')+'">'+cN(q)+'</td>'}).join('')+'</tr></tfoot></table></div>';rows.push(['Итого'].concat(T.map(String)));
  CUR={n:'osv',h:['№ синт. счета','Сн Д','Сн К','Обороты Д','Обороты К','Ск Д','Ск К'],r:rows};
  var e=function(a,b){return tN2(a)==tN2(b)},b=function(ok,s){return '<div class="'+(ok?'ok':'bad')+'">'+s+(ok?' ✓':' ✗')+'</div>'};
  return h+b(e(T[0],T[1]),'Сн Д = Сн К')+b(e(T[2],T[3])&&e(T[2],R.jt),'Оборот Д = Оборот К = Итого журнала ('+fmt(R.jt)+')')+b(e(T[4],T[5]),'Ск Д = Ск К')}
@@ -635,11 +785,11 @@ function xV2(R){var T=[0,0,0,0,0,0],rows=[],h=seg2('dash',[[1,'Нули: —'],[
 function xB2(R){var ps=TB2.bs,net=TB2.b02=='net',TA=0,TP=0,rows=[],h=seg2('bs',[['sn','На начало месяца'],['sk','На конец месяца']],ps)+seg2('b02',[['gross','Сч. 02 в пассиве (брутто)'],['net','Сч. 02 вычитать из 01 (нетто, НСБУ № 104)']],TB2.b02)+seg2('zacc',[[0,'Скрыть нулевые'],[1,'Показать нулевые']],TB2.zacc),
  nv2=function(a){var x=R.a[a];return ps=='sn'?n0(x):n1(x)},body='';
  R.ks.forEach(function(a){var n=nv2(a),nm=acn(a),pair={'01':'02','04':'05'}[a];if(net&&(a=='02'||a=='05')&&R.a[a=='02'?'01':'04'])return;if(net&&pair&&R.a[pair]){n+=nv2(pair);nm+=' (остаточная стоимость: '+a+' − '+pair+')'}
-  if(!n&&!TB2.zacc)return;var L=n>0?n:0,P=n<0?-n:0;TA+=L;TP+=P;body+='<tr><td><b>'+esc(a)+'</b></td><td>'+esc(nm)+'</td><td>'+cN(L)+'</td><td>'+cN(P)+'</td></tr>';rows.push([a,nm,String(L||''),String(P||'')])});
- h+='<div class=tw><table class="st stl"><tr><th>№ синт. счета</th><th>Наименование синтетического счета</th><th>Активы, сумма, руб.</th><th>Собственный капитал и обязательства, сумма, руб.</th></tr>'+body+'<tr class=tot><td>Итого</td><td></td><td>'+fmt(TA)+'</td><td>'+fmt(TP)+'</td></tr></table></div>';rows.push(['Итого','',String(TA),String(TP)]);CUR={n:'balans',h:['№ синт. счета','Наименование синтетического счета','Активы, сумма, руб.','Собственный капитал и обязательства, сумма, руб.'],r:rows};
+  if(!n&&!TB2.zacc)return;var L=n>0?n:0,P=n<0?-n:0;TA+=L;TP+=P;body+='<tr><td class=ctr><b>'+esc(a)+'</b></td><td>'+esc(nm)+'</td><td class="num gb">'+cN(L)+'</td><td class="num gb">'+cN(P)+'</td></tr>';rows.push([a,nm,String(L||''),String(P||'')])});
+ h+=twHint()+'<div class=tw><table class="st stl btbl"><thead><tr><th>№ синт. счета</th><th>Наименование синтетического счета</th><th class=gb>Активы, сумма, руб.</th><th class=gb>Собственный капитал и обязательства, сумма, руб.</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr class=tot><td class=ctr>Итого</td><td></td><td class="num gb">'+fmt(TA)+'</td><td class="num gb">'+fmt(TP)+'</td></tr></tfoot></table></div>';rows.push(['Итого','',String(TA),String(TP)]);CUR={n:'balans',h:['№ синт. счета','Наименование синтетического счета','Активы, сумма, руб.','Собственный капитал и обязательства, сумма, руб.'],r:rows};
  return h+'<div class="'+(tN2(TA)==tN2(TP)?'ok':'bad')+'">Активы = Капитал и обязательства: '+fmt(TA)+' / '+fmt(TP)+(tN2(TA)==tN2(TP)?' ✓':' ✗')+'</div>'}
 /* --- экран --- */
-function hl2(){document.querySelectorAll('.hl').forEach(function(e){e.classList.remove('hl')});if(TB2.hl)document.querySelectorAll('[data-op="'+TB2.hl+'"]').forEach(function(e){e.classList.add('hl');var r=e.closest('tr');if(r)r.classList.add('hl')})}
+function hl2(){document.querySelectorAll('.hl').forEach(function(e){e.classList.remove('hl')});if(TB2.hl)document.querySelectorAll('[data-op="'+TB2.hl+'"]').forEach(function(e){e.classList.add('hl');var r=e.closest('tr,.jcard');if(r)r.classList.add('hl')})}
 function vX(m){$('ttl').textContent='Таблицы';var s=TB2.sec,C=[['u','Условие'],['o','Остатки'],['j','Журнал'],['s','Счета'],['v','ОСВ'],['b','Баланс']],R=c2(),h=({u:xU2,o:xO2,j:xJ2,s:xS2,v:xV2,b:xB2})[s](R);
  m.innerHTML='<div class=chips>'+C.map(function(c){return '<button class="btn'+(s==c[0]?' on':'')+'" data-sec="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div><div id=xv>'+((s!='u'&&isStale())?'<div class=stale><span>В «Условии» вставлен новый текст — таблицы пока от прежнего примера.</span><button class="btn pri sm" data-k="pgo_raw">Пересчитать</button></div>':'')+h+'</div>'+(s=='u'?'':'<div class="row np"><button class=btn data-ex=csv>CSV</button><button class=btn data-ex=txt>Копировать</button><button class=btn data-ex=pr>Печать</button></div>');
  var rr=function(){t2s();vX(m)},I=function(t){return +t.dataset.i};
@@ -652,25 +802,25 @@ function vX(m){$('ttl').textContent='Таблицы';var s=TB2.sec,C=[['u','Ус
   if(k=='pgo'||k=='pgo_raw'||k=='ex1'||k=='ex2'){if(k=='ex1'||k=='ex2')TB2.raw=EX[k.slice(2)];else if(k=='pgo'&&$('raw'))TB2.raw=$('raw').value;var r=p2(TB2.raw),q=r.ops.filter(function(x){return x.chk||x.v==null}).length;TB2.sn=r.sn;TB2.ops=r.ops;TB2.sk=r.sk||[];TB2.pr=TB2.raw;TB2.msg='Остатков: '+r.sn.length+', операций: '+r.ops.length+(q?', требуют проверки: '+q:'');rr()}
   else if(k=='clr'){if(confirm('Очистить условие?')){TB2.raw='';TB2.pr='';TB2.sn=[];TB2.ops=[];TB2.sk=[];TB2.msg='';rr()}}
   else if(k=='ss'){TB2.sn[i].s=b.dataset.s;rr()}
-  else if(k=='sd'){TB2.sn.splice(i,1);rr()}
+  else if(k=='sd'){var _s=JSON.parse(JSON.stringify(TB2.sn[i])),_i=i;TB2.sn.splice(i,1);rr();showToast('Строка остатков удалена',function(){TB2.sn.splice(Math.min(_i,TB2.sn.length),0,_s);t2s();if(tab=='x')vX($('v'))})}
   else if(k=='sadd'){TB2.sn.push({a:'',s:'д',v:0,nm:''});rr()}
   else if(k=='oadd'){TB2.ops.push(fixOp({t:'',dr:[],cr:[],v:null,chk:0}));rr()}
-  else if(k=='odel'){TB2.ops.splice(i,1);rr()}
+  else if(k=='odel'){var _o=JSON.parse(JSON.stringify(TB2.ops[i])),_i=i;TB2.ops.splice(i,1);rr();showToast('Операция '+(i+1)+' удалена',function(){TB2.ops.splice(Math.min(_i,TB2.ops.length),0,_o);t2s();if(tab=='x')vX($('v'))})}
   else if(k=='oplus'){o[b.dataset.s].push({a:'',v:0});fixOp(o);rr()}
-  else if(k=='orm'){o[b.dataset.s].splice(+b.dataset.j,1);if(!isCx(o)){o.v=o.dr[0].v>0?o.dr[0].v:(o.cr[0].v>0?o.cr[0].v:null)}fixOp(o);rr()}};
+  else if(k=='orm'){var _sd=b.dataset.s,_j=+b.dataset.j,_prev=JSON.parse(JSON.stringify(o)),_oi=i;o[_sd].splice(_j,1);if(!isCx(o)){o.v=o.dr[0].v>0?o.dr[0].v:(o.cr[0].v>0?o.cr[0].v:null)}fixOp(o);rr();showToast('Счёт убран из операции '+(i+1),function(){if(TB2.ops[_oi]){TB2.ops[_oi]=_prev;t2s();if(tab=='x')vX($('v'))}})}};
  m.onchange=function(e){var t=e.target,k=t.dataset&&t.dataset.k;if(k=='sa'){TB2.sn[I(t)].a=t.value;var r=TB2.sn[I(t)];if(t.value)r.s=defSide(t.value,norm(r.nm||''));rr()}else if(k=='oa'){var o=TB2.ops[I(t)];o[t.dataset.s][+t.dataset.j].a=t.value;o.chk=0;rr()}};
  m.oninput=function(e){var t=e.target,k=t.dataset&&t.dataset.k,i=t.dataset?I(t):0,o=TB2.ops[i];
   if(t.id=='raw'){TB2.raw=t.value;t2s()}
   else if(k=='sv'){TB2.sn[i].v=pn(t.value);t2s();updS();var bs=m.querySelectorAll('[data-sv="'+i+'"]');for(var q=0;q<bs.length;q++)bs[q].innerHTML=fmt(TB2.sn[i].v)}
-  else if(k=='ot'){o.t=t.value;t2s()}
+  else if(k=='ot'){o.t=t.value;t2s();autoGrow(t);var _pr=t.nextElementSibling;if(_pr&&_pr.classList.contains('pr-only'))_pr.textContent=t.value}
   else if(k=='ov'||k=='olv'){if(k=='ov')o.v=t.value.trim()===''?null:pn(t.value);else o[t.dataset.s][+t.dataset.j].v=pn(t.value);fixOp(o);t2s();var R2=c2();if(k=='ov')t.classList.toggle('yel',!(o.v>0));var jv=$('jv-'+i);if(jv)jv.innerHTML=opAmtHtml(o);var jt=$('jtot');if(jt)jt.innerHTML=fmt(R2.jt);m.querySelectorAll('[data-jst]').forEach(function(el){var idx=+el.dataset.jst;el.innerHTML=opStatusHtml(TB2.ops[idx],idx,R2)})}};
- hl2()}
+ hl2();syncTables()}
 function vG(m){$('ttl').textContent='Настройки';
  m.innerHTML=(lsOk?'':'<div class=warn>Хранилище недоступно: прогресс не сохранится после закрытия.</div>')+'<div class=card><b>Тема</b><div class=row><button class=btn data-th=light>Светлая</button><button class=btn data-th=dark>Тёмная</button></div></div>'+
  '<div class=card><b>Инвентаризация</b><select id=std><option value=126>НСБУ № 126 (с 01.01.2026): активы — не ранее 30 сентября, деньги — не ранее 30 ноября</option><option value=180>Инструкция № 180 (старый порядок): имущество — не ранее 1 ноября, деньги и обязательства — не ранее 1 декабря</option></select></div>'+
  '<div class=card><b>Ставки, %</b><div class=row><label>НДС<input id=r1 inputmode=decimal value="'+S.vat+'"></label><label>ФСЗН<input id=r2 inputmode=decimal value="'+S.fszn+'"></label><label>БГС<input id=r3 inputmode=decimal value="'+S.bgs+'"></label></div></div>'+
  '<div class=card><b>Прогресс</b><div class=row><button class=btn id=ex>Поделиться JSON</button><button class=btn id=cp>Копировать</button></div><textarea id=im rows=3 placeholder="Вставьте JSON для импорта"></textarea><div class=row><button class=btn id=imp>Импорт</button><button class=btn id=rs>Сбросить</button></div></div>'+
- '<div class="card mu">Версия: <b>v12</b> (универсальный авторазбор условий, network-first кэш).<br>Нормативная база: Закон № 57-З, пост. Минфина № 50, № 80, № 104, № 102, НСБУ № 126, пост. № 38. Уточняйте актуальные редакции.</div>';
+ '<div class="card mu">Версия: <b>v14</b> (этап 1: сетка таблиц, многострочное описание и карточки журнала, копейки, тёмная тема, отмена удаления, альбомная печать).<br>Нормативная база: Закон № 57-З, пост. Минфина № 50, № 80, № 104, № 102, НСБУ № 126, пост. № 38. Уточняйте актуальные редакции.</div>';
  m.querySelectorAll('[data-th]').forEach(function(b){b.onclick=function(){S.th=b.dataset.th;save();theme()}});
  $('std').value=S.std;$('std').onchange=function(){S.std=this.value;save()};
  [['r1','vat'],['r2','fszn'],['r3','bgs']].forEach(function(p){$(p[0]).onchange=function(){S[p[1]]=pn(this.value);save()}});
@@ -681,6 +831,7 @@ function vG(m){$('ttl').textContent='Настройки';
  $('rs').onclick=function(){if(confirm('Сбросить весь прогресс?')){S={th:S.th,std:'126',vat:20,fszn:34,bgs:0.6,st:{},bv:0,s96:'660',s98:'540'};save();vG(m)}}}
 function dl(t,nm){var u=URL.createObjectURL(new Blob([t],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nm||'tbu-progress.json';a.click();setTimeout(function(){URL.revokeObjectURL(u)},1000)}
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){go(b.dataset.k)}});
+var _rzT=null;window.addEventListener('resize',function(){clearTimeout(_rzT);_rzT=setTimeout(function(){if(tab=='x'&&TB2.sec=='j'&&(TB2.jv||'auto')=='auto'&&jUseCards()!==lastCardMode){var ae=document.activeElement;if(!ae||ae.tagName!='TEXTAREA'&&ae.tagName!='INPUT'){vX($('v'));return}}syncTables()},150)});
 theme();render();
 if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').then(function(r){if(r&&r.update)r.update()}).catch(function(){});
 </script></body></html>
