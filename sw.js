@@ -1,4 +1,4 @@
-const CACHE = 'fik-pwa-v2.0';
+const CACHE = 'fik-pwa-v2.1';
 const ASSETS = [
   "./",
   "./index.html",
