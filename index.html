@@ -365,7 +365,7 @@ table.b-tbl.b-tbl-73b{min-width:460px}
 .sup-link:active{transform:scale(.97)}
 .sup-link svg{width:14px;height:14px;fill:currentColor;flex:none;color:#229ED9}
 </style></head><body>
-<header><div class="hleft"><button class="hback" id="hback" style="display:none" aria-label="На главную ФиК"><span class="fmark">Ф</span><span>ФиК</span></button><h1 id="ttl">ФиК</h1></div><span class="by" id="hby">by og mel · v2.3.2</span></header><main id="v"></main><footer class="sig"><div>ФиК · by og mel · v2.3.2</div><a class="sup-link" href="https://t.me/delovoy_michal" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Поддержка в Telegram</span></a></footer>
+<header><div class="hleft"><button class="hback" id="hback" style="display:none" aria-label="На главную ФиК"><span class="fmark">Ф</span><span>ФиК</span></button><h1 id="ttl">ФиК</h1></div><span class="by" id="hby">by og mel · v2.3.3</span></header><main id="v"></main><footer class="sig"><div>ФиК · by og mel · v2.3.3</div><a class="sup-link" href="https://t.me/delovoy_michal" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Поддержка в Telegram</span></a></footer>
 <nav id="nav"></nav>
 <div id="lb" role="dialog" aria-label="Просмотр графика"><div class="lb-bar"><span class="lb-cap" id="lbCap"></span><div style="display:flex;gap:6px"><button id="lbZoom">＋</button><button id="lbCls">Закрыть</button></div></div><div class="lb-scroll" id="lbScr"><img id="lbImg" alt=""></div></div>
 <script>
@@ -373,7 +373,7 @@ table.b-tbl.b-tbl-73b{min-width:460px}
 var mem={},lsOk=true;try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){lsOk=false}
 function ld(k,d){try{var s=lsOk?localStorage.getItem(k):mem[k];return s?JSON.parse(s):d}catch(e){return d}}
 function sv(k,o){var s=JSON.stringify(o);try{if(lsOk)localStorage.setItem(k,s);else mem[k]=s}catch(e){mem[k]=s}}
-var APP_VER='2.3.2';
+var APP_VER='2.3.3';
 var S=ld('tbu_s',{th:'light',bgc:'',tc:'',tcc:'',seenV:'',std:'126',vat:20,fszn:34,bgs:0.6,st:{},bv:0,s96:'660',s98:'540',fs:16,ff:'sys',mw:0,pad:1});
 function save(){sv('tbu_s',S)}
 var TH_LIST=[
@@ -1364,7 +1364,8 @@ function vBA(m){$('ttl').textContent='Аббревиатуры';
 }
 
 var UPDATES=[
- {v:'2.3.2',d:'21.12.2026',now:true,items:['Добавлена кнопка «Поддержка в Telegram» в подвал приложения (@delovoy_michal).','Обновлён кэш Service Worker до fik-v2.3.2 и версия приложения до 2.3.2.']},
+ {v:'2.3.3',d:'21.12.2026',now:true,items:['В разделе «Школы» Конспекта Бельского добавлена верхняя навигация с внутренней вкладкой «Теории»: каждая теория вынесена отдельно + кнопка/режим открытия цельной таблицы из «Экономические теории.docx».','Обновлён кэш Service Worker до fik-v2.3.3 и версия приложения до 2.3.3.']},
+ {v:'2.3.2',d:'21.12.2026',now:false,items:['Добавлена кнопка «Поддержка в Telegram» в подвал приложения (@delovoy_michal).','Обновлён кэш Service Worker до fik-v2.3.2 и версия приложения до 2.3.2.']},
  {v:'2.3.1',d:'21.12.2026',now:false,items:['Добавлен раздел «Аббревиатуры» в Конспект Бельского (4 раздела, формулы и термины из АББРЕВИАТУРРА_2.docx).','Обновлён кэш Service Worker до fik-v2.3.1 и версия приложения до 2.3.1.']},
  {v:'2.3',d:'21.12.2026',now:false,items:[
   '14 тем оформления: 7 светлых (Светлая, Белая, Сепия, Мятная, Небесная, Лавандовая, Пудровая) и 7 тёмных (Тёмная, Чёрная OLED, Полуночная, Графитовая, Изумрудная, Сливовая, Кофейная).',
@@ -1595,7 +1596,70 @@ function renderSchCmp(m){
  $('kPrn').onclick=function(){window.print()};
  m.querySelectorAll('[data-open]').forEach(function(el){el.onclick=function(){go('bk',{id:el.dataset.open})}});
  syncTables()}
+
+var BEL_THEORIES_TAB = 'cards';
+var BEL_THEORY_IDX = 0;
+var BEL_THEORIES = [{"id": "classic", "short": "Классическая", "title": "КЛАССИЧЕСКАЯ ТЕОРИЯ", "rows": [["Общий взгляд / стабилизация", "Экономика способна самостоятельно стабилизироваться и в долгосрочном рыночном периоде автоматически достигается полная занятость"], ["Основной принцип / закон", "Предложение автоматически рождает свой собственный спрос"], ["Роль государства", "Невмешательство государства в экономику"], ["Ключевые предпосылки и механизм", "1. Рынки являются конкурентными;\n2. W, P, % — гибкие;\n3. Отсутствует «денежная иллюзия» (люди реагируют на реальные величины);\n4. Равновесие достигается в условиях полной занятости;\n5. Отклонение от рыночного равновесия временно"], ["Монетарная политика", "Воздействует на уровень цен, но не влияет на реальный выпуск"], ["Фискальная политика", "Воздействует на уровень цен, но не влияет на реальный выпуск"], ["Представители", "А. Смит, Ж.-Б. Сэй, Т. Мальтус, Д. Риккардо."]]}, {"id": "keynesian", "short": "Кейнсианская", "title": "КЕЙНСИАНСКАЯ ТЕОРИЯ", "rows": [["Общий взгляд / стабилизация", "Экономику можно тонко настроить через манипулирование T и G"], ["Основной принцип / закон", "Спрос создаёт своё собственное предложение => идея стимулирования AD"], ["Роль государства", "Необходимость активных мер со стороны правительства с целью достижения полной занятости"], ["Ключевые предпосылки и механизм", "1. C и S зависят от располагаемого дохода [S=F(Y); C=F(Y)];\n2. I зависит от ожидаемой прибыли и % ставки [I=F(π,%)];\n3. Цены являются не гибкими в сторону понижения;\n4. Равновесие возможно при неполной занятости."], ["Монетарная политика", "1. Не эффективна для стимулирования AD;\n2. Воздействует на экономику через % и I;\n3. Более приемлема для борьбы с инфляцией, чем для преодоления спада"], ["Фискальная политика", "1. Эффективна для стимулирования AD (эффект мультипликатора);\n2. Для ↑ реального ВВП необходимо ↓T и ↑G;\n3. Для борьбы с инфляцией следует ↑T и ↓G."], ["Представители", "Дж. М. Кейнс, Дж. Хикс, А. Филипс."]]}, {"id": "monetarist", "short": "Монетаристская", "title": "МОНЕТАРИСТСКАЯ ТЕОРИЯ", "rows": [["Общий взгляд / стабилизация", "Государство должно ограничить регулирование экономики лишь ежегодным увеличением Mˢ на 3–5%"], ["Основной принцип / закон", "MV = PQ"], ["Роль государства", "Чем меньше государство управляет, тем лучше для экономики."], ["Ключевые предпосылки и механизм", "1. Реальный ВВП как правило растёт ≈ 3–5% в год;\n2. V — скорость обращения денег стабильна в долгосрочном рыночном периоде."], ["Монетарная политика", "1. Весьма эффективна для стимулирования AD;\n2. Изменение Mˢ влияет на цены и выпуск («Деньги имеют значение»);\n3. Основное правило: ↑Mˢ ежегодно на 3–5% для поддержания стабильности цен"], ["Фискальная политика", "1. Не эффективна для стимулирования AD (эффект вытеснения: ↑G => ↑% => ↓C и ↓I);\n2. Не влияет на реальный ВВП в долгосрочном рыночном периоде;\n3. Оказывает определённый эффект в краткосрочном рыночном периоде"], ["Представители", "М. Фридман, представители Чикагской школы."]]}, {"id": "new_classic", "short": "Рац. ожиданий", "title": "НОВАЯ КЛАССИЧЕСКАЯ ШКОЛА (теория рациональных ожиданий)", "rows": [["Общий взгляд / стабилизация", "Государственная фискальная и монетарная политика приводят в большей степени к нестабильности, поэтому лучше не предпринимать ничего необычного."], ["Основной принцип / закон", "Экономические субъекты будут принимать в расчёт последствия государственной политики при принятии собственных решений"], ["Роль государства", "Государственная политика, призванная снизить уровень безработицы, работает не эффективно."], ["Ключевые предпосылки и механизм", "1. Будущие ожидания обычно не содержат ошибки;\n2. Люди принимают рациональные решения и тем самым защищают себя от последствий государственной политики;\n3. Потребители и рабочие не страдают «денежной иллюзией»;\n4. ↓T стимулирует экономический рост."], ["Монетарная политика", "1. В долгосрочном рыночном периоде не эффективна;\n2. Согласны с правилом 3–5% с целью продемонстрировать прозрачность намерений, что способствует стабилизации ожиданий"], ["Фискальная политика", "В долгосрочном рыночном периоде не эффективна, т. к. люди рационально реагируют и приспосабливаются к изменениям"], ["Представители", "Р. Лукас, Т. Сарджмент, Р. Барро."]]}, {"id": "supply_side", "short": "Предложения", "title": "ТЕОРИЯ ЭКОНОМИКИ СО СТОРОНЫ ПРЕДЛОЖЕНИЯ", "rows": [["Общий взгляд / стабилизация", "Реальная проблема: высокие налоги и жёсткое государственное регулирование тормозят экономический рост."], ["Основной принцип / закон", "1. Увеличение предложения способствует снижению темпов инфляции и уровня безработицы.\n2. Кривая Лаффера."], ["Роль государства", "Государство неспособно эффективно размещать сбережения и инвестиции."], ["Ключевые предпосылки и механизм", "1. ↓T => (↑S, ↑C, стимул к труду) => ↑AS;\n2. ↓T => ↑I => ↑AS;\n3. Уменьшение государственных регулирующих мер => ↑AS;\n4. Либерализация ВЭД => ↑AS"], ["Монетарная политика", "Должна создавать у людей стимулы к ↑S и ↑I (стабилизация ожиданий способствует достижению этой цели)"], ["Фискальная политика", "Должна создавать у людей стимулы к увеличению предложения труда и инвестиций в капитал."], ["Представители", "А. Лаффер, Р. Мюндель, Дж. Ванниски."]]}];
+
+function renderBelTheories(m){
+ var h = '<div class="chips" style="margin-bottom:8px">' +
+  '<button class="btn' + (BEL_THEORIES_TAB=='cards'?' on':'') + '" data-tt="cards">Теории по отдельности</button>' +
+  '<button class="btn' + (BEL_THEORIES_TAB=='table'?' on':'') + '" data-tt="table">Цельная таблица</button>' +
+  '</div>';
+ if(BEL_THEORIES_TAB=='table'){
+  var cols = BEL_THEORIES.map(function(t){return '<th>'+esc(t.title)+'</th>'}).join('');
+  var rLen = BEL_THEORIES[0].rows.length;
+  var body = '';
+  for(var r=0;r<rLen;r++){
+   var lbl = BEL_THEORIES[0].rows[r][0];
+   body += '<tr><td><b>'+esc(lbl)+'</b></td>' + BEL_THEORIES.map(function(t){
+    return '<td style="white-space:pre-line;min-width:190px;max-width:260px">'+esc(t.rows[r][1])+'</td>';
+   }).join('') + '</tr>';
+  }
+  h += '<div class="card"><b>Сводная таблица экономических теорий</b>' + twHint() +
+   '<div class="tw"><table class="st stl b-tbl sch-cmp"><thead><tr><th>Критерий</th>'+cols+'</tr></thead><tbody>'+body+'</tbody></table></div></div>';
+ } else {
+  var cur = BEL_THEORIES[BEL_THEORY_IDX] || BEL_THEORIES[0];
+  h += '<div class="chips">' + BEL_THEORIES.map(function(t,i){
+   return '<button class="btn'+(i==BEL_THEORY_IDX?' on':'')+'" data-ti="'+i+'">'+esc(t.short)+'</button>';
+  }).join('') + '</div>';
+  h += '<div class="card"><div class="b-head"><div class="b-th">Экономическая теория ('+(BEL_THEORY_IDX+1)+' / '+BEL_THEORIES.length+')</div><div class="b-title">'+esc(cur.title)+'</div></div>';
+  h += '<div class="sch-grid">' + cur.rows.map(function(rw){
+   return '<div class="sch-mi"><span class="sch-ml">'+esc(rw[0])+'</span><div style="white-space:pre-line">'+esc(rw[1])+'</div></div>';
+  }).join('') + '</div>';
+  h += '<div class="row" style="margin-top:10px">' +
+   '<button class="btn" id="thPrev"'+(BEL_THEORY_IDX<=0?' disabled':'')+'>‹ Предыдущая</button>' +
+   '<button class="btn pri" id="thOpenTbl">Открыть цельную таблицу</button>' +
+   '<button class="btn" id="thNext"'+(BEL_THEORY_IDX>=BEL_THEORIES.length-1?' disabled':'')+'>Следующая ›</button>' +
+   '</div></div>';
+ }
+ var box = m.querySelector('#bkTheoriesBox');
+ if(box){
+  box.innerHTML = h;
+  box.querySelectorAll('[data-tt]').forEach(function(b){b.onclick=function(){BEL_THEORIES_TAB=b.dataset.tt;renderBelTheories(m);syncTables()}});
+  box.querySelectorAll('[data-ti]').forEach(function(b){b.onclick=function(){BEL_THEORY_IDX=+b.dataset.ti;renderBelTheories(m);syncTables()}});
+  if(m.querySelector('#thOpenTbl'))m.querySelector('#thOpenTbl').onclick=function(){BEL_THEORIES_TAB='table';renderBelTheories(m);syncTables()};
+  if(m.querySelector('#thPrev'))m.querySelector('#thPrev').onclick=function(){if(BEL_THEORY_IDX>0){BEL_THEORY_IDX--;renderBelTheories(m);syncTables()}};
+  if(m.querySelector('#thNext'))m.querySelector('#thNext').onclick=function(){if(BEL_THEORY_IDX<BEL_THEORIES.length-1){BEL_THEORY_IDX++;renderBelTheories(m);syncTables()}};
+ }
+}
+
 function vBK(m){
+ if(BEL_BK_SUB==='theories'){
+  $('ttl').textContent='Школы — Теории';
+  var _bkNav='<div class="chips" style="position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0">'+
+ '<button class="btn on" data-bksub="schools">Школы</button>'+
+ '<button class="btn" data-bksub="theories">Теории</button>'+
+ '</div>';
+ m.innerHTML=_bkNav+'<div class="chips" style="position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0">'+
+   '<button class="btn" data-bksub="schools">Школы</button>'+
+   '<button class="btn on" data-bksub="theories">Теории</button>'+
+   '</div><div id="bkTheoriesBox"></div>';
+  m.querySelectorAll('[data-bksub]').forEach(function(b){b.onclick=function(){BEL_BK_SUB=b.dataset.bksub;vBK(m)}});
+  renderBelTheories(m);m.querySelectorAll('[data-bksub]').forEach(function(b){b.onclick=function(){BEL_BK_SUB=b.dataset.bksub;vBK(m)}});
+ syncTables();return;
+ }
+
  if(sub&&sub.mode=='cmp'){renderSchCmp(m);return}
  if(sub&&sub.id){
   var idx=schById(sub.id);if(idx<0){go('bk');return}
