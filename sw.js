@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fik-v2.3.4';
+const CACHE_NAME = 'fik-v2.4';
 
 const ASSETS = [
   './',
