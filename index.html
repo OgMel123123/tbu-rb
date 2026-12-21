@@ -361,7 +361,7 @@ table.b-tbl.b-tbl-73b{min-width:460px}
 .upd-list li{margin:5px 0}
 .upd-sub{font-size:12.5px;color:var(--mu)}
 </style></head><body>
-<header><div class="hleft"><button class="hback" id="hback" style="display:none" aria-label="На главную ФиК"><span class="fmark">Ф</span><span>ФиК</span></button><h1 id="ttl">ФиК</h1></div><span class="by" id="hby">by og mel · v2.3</span></header><main id="v"></main><footer class="sig">ФиК · by og mel · v2.3</footer>
+<header><div class="hleft"><button class="hback" id="hback" style="display:none" aria-label="На главную ФиК"><span class="fmark">Ф</span><span>ФиК</span></button><h1 id="ttl">ФиК</h1></div><span class="by" id="hby">by og mel · v2.3.1</span></header><main id="v"></main><footer class="sig">ФиК · by og mel · v2.3.1</footer>
 <nav id="nav"></nav>
 <div id="lb" role="dialog" aria-label="Просмотр графика"><div class="lb-bar"><span class="lb-cap" id="lbCap"></span><div style="display:flex;gap:6px"><button id="lbZoom">＋</button><button id="lbCls">Закрыть</button></div></div><div class="lb-scroll" id="lbScr"><img id="lbImg" alt=""></div></div>
 <script>
@@ -369,7 +369,7 @@ table.b-tbl.b-tbl-73b{min-width:460px}
 var mem={},lsOk=true;try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){lsOk=false}
 function ld(k,d){try{var s=lsOk?localStorage.getItem(k):mem[k];return s?JSON.parse(s):d}catch(e){return d}}
 function sv(k,o){var s=JSON.stringify(o);try{if(lsOk)localStorage.setItem(k,s);else mem[k]=s}catch(e){mem[k]=s}}
-var APP_VER='2.3';
+var APP_VER='2.3.1';
 var S=ld('tbu_s',{th:'light',bgc:'',tc:'',tcc:'',seenV:'',std:'126',vat:20,fszn:34,bgs:0.6,st:{},bv:0,s96:'660',s98:'540',fs:16,ff:'sys',mw:0,pad:1});
 function save(){sv('tbu_s',S)}
 var TH_LIST=[
@@ -545,7 +545,7 @@ function go(k,s){tab=k;sub=s||null;render()}
 var sec='hub';
 function navHtml(){
  if(sec=='tbu')return '<button data-k="s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Поиск</button><button data-k="x"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Таблицы</button><button data-k="t"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-4 2-4-2-3 2z"/></svg>Билеты</button><button data-k="c"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Расчёт</button><button data-k="g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Настройки</button>';
- if(sec=='bel')return '<button data-k="br"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M6.5 19H20v2H6.5"/></svg>Раздатки</button><button data-k="bt"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Темы</button><button data-k="bk"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 18h18M2 21h20"/></svg>Школы</button><button data-k="bs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Поиск</button><button data-k="g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Настройки</button>';
+ if(sec=='bel')return '<button data-k="br"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M6.5 19H20v2H6.5"/></svg>Раздатки</button><button data-k="bt"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Темы</button><button data-k="bk"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 18h18M2 21h20"/></svg>Школы</button><button data-k="ba"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Аббр.</button><button data-k="bs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Поиск</button><button data-k="g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Настройки</button>';
  return ''}
 function openSec(sc,t,sb){sec=sc;tab=t||(sc=='tbu'?'s':sc=='bel'?'br':'hub');sub=sb||null;render()}
 function render(){
@@ -560,7 +560,7 @@ function render(){
  if(tab=='g'){vG(m);window.scrollTo(0,0);return}
  if(tab=='u'){vU(m);window.scrollTo(0,0);return}
  if(sec=='hub'){vHub(m);window.scrollTo(0,0);return}
- var map={s:vS,x:vX,t:vT,c:vC,g:vG,u:vU,br:vBR,bt:vBT,bk:vBK,bs:vBS};
+ var map={s:vS,x:vX,t:vT,c:vC,g:vG,u:vU,br:vBR,bt:vBT,bk:vBK,ba:vBA,bs:vBS};
  (map[tab]||vHub)(m);window.scrollTo(0,0)}
 function tg(t){return '<span class="tag '+(t=='А'?'tA':t=='П'?'tP':'tAP')+'">'+t+'</span>'}
 var TN={'А':'активный','П':'пассивный','АП':'активно-пассивный'},HW={'А':'Остаток по дебету: увеличение записывают по дебету, уменьшение — по кредиту','П':'Остаток по кредиту: увеличение записывают по кредиту, уменьшение — по дебету','АП':'Остаток может быть по дебету или по кредиту'},FN={'Все':'Все счета','А':'Активные','П':'Пассивные','АП':'Активно-пассивные'};
@@ -1280,8 +1280,88 @@ function vG(m){$('ttl').textContent='Настройки';
  $('rstTbuG').onclick=function(){resetTbuSt(function(){vG(m)})};$('rstBelG').onclick=function(){resetBelSt(function(){vG(m)})};$('rstSchG').onclick=function(){resetSchSt(function(){vG(m)})};$('std').value=S.std;$('std').onchange=function(){S.std=this.value;save()};
  [['r1','vat'],['r2','fszn'],['r3','bgs']].forEach(function(p){$(p[0]).onchange=function(){S[p[1]]=pn(this.value);save()}})}
 /* ===== Обновления / история версий ===== */
+
+var BEL_ABBR=[
+ {sec:'Основы теории спроса и предложения. Рыночное конкурентное равновесие и теория благосостояния',items:[
+  ['D','Demand','Спрос',''],
+  ['S','Supply','Предложение',''],
+  ['P','Price','Цена',''],
+  ['PS','Prices of substitute goods','Цены товаров-заменителей',''],
+  ['PC','Prices of complementary goods','Цены комплиментарных товаров',''],
+  ['I','Income','Доход','I = pₓ·x + pᵧ·y'],
+  ['w','Wages','Заработная плата',''],
+  ['r','Rent','Цена капитала (рента)',''],
+  ['T','Technology','Технологии',''],
+  ['Q','Quantity','Величина спроса, величина предложения, количество выпускаемой продукции',''],
+  ['CS','Consumer Surplus','Выигрыш потребителя','CS = Pₘₐₓ − Pₑ'],
+  ['PS','Producer Surplus','Выигрыш продавца (производителя)','PS = Pₑ − Pₘᵢₙ'],
+  ['TS','Total Surplus','Общий выигрыш','TS = CS + PS'],
+  ['EDP','Price Elasticity of Demand','Ценовая эластичность спроса','Eᴰₚ = %ΔQ / %ΔP = (P/Q)·Q′(P)'],
+  ['ESP','Price Elasticity of Supply','Ценовая эластичность предложения',''],
+  ['Ecross','Cross Elasticity of Demand','Перекрёстная эластичность спроса','%ΔQₓ / %ΔPᵧ'],
+  ['EI','Income Elasticity of Demand','Эластичность спроса по доходу','%ΔQᴰₓ / %ΔI']
+ ]},
+ {sec:'Теория потребительского равновесия',items:[
+  ['TU','Total utility','Общая полезность',''],
+  ['MU','Marginal utility','Предельная полезность','MUₓ = ΔTU / Δx'],
+  ['MRS','Marginal rate of substitution','Предельная норма субституции','MRS = tg α(U) = Δy/Δx = −MUₓ/MUᵧ'],
+  ['U(x,y)','Utility function','Функция полезности','U = U(x, y)'],
+  ['I','Income','Доход','I = pₓ·x + pᵧ·y'],
+  ['MRT','Marginal rate of transformation','Предельная норма трансформации','MRT = Δy/Δx = −Pₓ/Pᵧ']
+ ]},
+ {sec:'Теория фирмы',items:[
+  ['K','Capital','Капитал',''],
+  ['L','Labor','Труд',''],
+  ['w','Wage','Заработная плата (цена труда)',''],
+  ['r','Rent','Цена капитала',''],
+  ['TR','Total revenue','Общая выручка','TR = Q · p'],
+  ['AR','Average revenue','Средняя выручка','AR = TR / Q = p'],
+  ['MR','Marginal revenue','Предельная выручка','MR = ΔTR/ΔQ = TR′(Q) = p·(1 + 1/Eᴰₚ)'],
+  ['TC','Total cost','Общие издержки','TC = FC + VC = AC·Q = w·L + r·K'],
+  ['FC (TFC)','Fixed cost','Постоянные издержки','FC = TC − VC'],
+  ['VC (TVC)','Variable cost','Переменные издержки','VC = TC − FC'],
+  ['π','Profit','Прибыль','π = TR − TC = (p − AC)·Q'],
+  ['TPL','Total product of labor','Общий продукт труда','TPL = Q_L = F(K; L)'],
+  ['APL','Average product of labor','Средний продукт труда','APL = TPL / L'],
+  ['MPL','Marginal product of labor','Предельный продукт труда','MPL = ΔTPL / ΔL'],
+  ['MRTS','Marginal rate of technical substitution','Предельная норма технологической субституции','MRTS = tg α(Q₀) = ΔK/ΔL = −MPL/MPK'],
+  ['AC (ATC)','Average cost','Средние издержки','AC = TC / Q = AFC + AVC'],
+  ['MC','Marginal cost','Предельные издержки','MC = ΔTC/ΔQ = TC′(Q) = AC + Q·AC′(Q)'],
+  ['AFC','Average fixed cost','Средние фиксированные издержки','AFC = FC / Q'],
+  ['AVC','Average variable cost','Средние переменные издержки','AVC = VC / Q']
+ ]},
+ {sec:'Теория труда и капитала',items:[
+  ['MRPL','Marginal revenue product of labor','Предельная доходность труда','MRPL = MPL · MR = ΔTR / ΔL'],
+  ['VMPL','Value of marginal product of labor','Стоимость предельного продукта труда','VMPL = MPL · p'],
+  ['ARC','Average resource cost','Средние ресурсные издержки','ARC = TC / L'],
+  ['MRC','Marginal resource cost','Предельные ресурсные издержки','MRC = ΔTC / ΔL']
+ ]}
+];
+var baQ='';
+function vBA(m){$('ttl').textContent='Аббревиатуры';
+ var q=baQ.trim().toLowerCase();
+ var h='<input id=baq type=search placeholder="Поиск: MR, MRS, эластичность, издержки..." value="'+esc(baQ)+'">';
+ var shown=0;
+ BEL_ABBR.forEach(function(sec){
+  var rows='';
+  sec.items.forEach(function(it){
+   if(q&&it[0].toLowerCase().indexOf(q)<0&&it[1].toLowerCase().indexOf(q)<0&&it[2].toLowerCase().indexOf(q)<0&&it[3].toLowerCase().indexOf(q)<0)return;
+   shown++;
+   rows+='<tr><td class=c><b>'+esc(it[0])+'</b></td><td>'+esc(it[1])+'</td><td>'+esc(it[2])+'</td><td>'+(it[3]?'<code>'+esc(it[3])+'</code>':'—')+'</td></tr>';
+  });
+  if(rows){
+   h+='<div class=card><b>'+esc(sec.sec)+'</b>'+twHint()+'<div class=tw><table class="st stl b-tbl"><thead><tr><th>Аббр.</th><th>Англоязычный термин</th><th>Русскоязычный термин</th><th>Формула</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  }
+ });
+ if(!shown)h+='<div class="card mu">Ничего не найдено по запросу «'+esc(baQ)+'».</div>';
+ m.innerHTML=h;
+ $('baq').oninput=function(){baQ=this.value;vBA(m);var inp=$('baq');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}};
+ syncTables();
+}
+
 var UPDATES=[
- {v:'2.3',d:'21.12.2026',now:true,items:[
+ {v:'2.3.1',d:'21.12.2026',now:true,items:['Добавлен раздел «Аббревиатуры» в Конспект Бельского (4 раздела, формулы и термины из АББРЕВИАТУРРА_2.docx).','Обновлён кэш Service Worker до fik-v2.3.1 и версия приложения до 2.3.1.']},
+ {v:'2.3',d:'21.12.2026',now:false,items:[
   '14 тем оформления: 7 светлых (Светлая, Белая, Сепия, Мятная, Небесная, Лавандовая, Пудровая) и 7 тёмных (Тёмная, Чёрная OLED, Полуночная, Графитовая, Изумрудная, Сливовая, Кофейная).',
   'Свой цвет фона через палитру: автоматическое определение светлого или тёмного режима и расчёт оттенков карточек, таблиц и границ.',
   'Цвет текста: 12 готовых цветов + свой цвет, блок предпросмотра и предупреждение при низком контрасте.',
