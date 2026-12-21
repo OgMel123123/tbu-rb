@@ -360,8 +360,12 @@ table.b-tbl.b-tbl-73b{min-width:460px}
 .upd-list{margin:6px 0 0;padding-left:18px;line-height:1.48;font-size:14.5px}
 .upd-list li{margin:5px 0}
 .upd-sub{font-size:12.5px;color:var(--mu)}
+
+.sup-link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--ln2);background:var(--sf);color:var(--tx);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0;transition:border-color .15s,background .15s}
+.sup-link:active{transform:scale(.97)}
+.sup-link svg{width:14px;height:14px;fill:currentColor;flex:none;color:#229ED9}
 </style></head><body>
-<header><div class="hleft"><button class="hback" id="hback" style="display:none" aria-label="На главную ФиК"><span class="fmark">Ф</span><span>ФиК</span></button><h1 id="ttl">ФиК</h1></div><span class="by" id="hby">by og mel · v2.3.1</span></header><main id="v"></main><footer class="sig">ФиК · by og mel · v2.3.1</footer>
+<header><div class="hleft"><button class="hback" id="hback" style="display:none" aria-label="На главную ФиК"><span class="fmark">Ф</span><span>ФиК</span></button><h1 id="ttl">ФиК</h1></div><span class="by" id="hby">by og mel · v2.3.2</span></header><main id="v"></main><footer class="sig"><div>ФиК · by og mel · v2.3.2</div><a class="sup-link" href="https://t.me/delovoy_michal" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Поддержка в Telegram</span></a></footer>
 <nav id="nav"></nav>
 <div id="lb" role="dialog" aria-label="Просмотр графика"><div class="lb-bar"><span class="lb-cap" id="lbCap"></span><div style="display:flex;gap:6px"><button id="lbZoom">＋</button><button id="lbCls">Закрыть</button></div></div><div class="lb-scroll" id="lbScr"><img id="lbImg" alt=""></div></div>
 <script>
@@ -369,7 +373,7 @@ table.b-tbl.b-tbl-73b{min-width:460px}
 var mem={},lsOk=true;try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){lsOk=false}
 function ld(k,d){try{var s=lsOk?localStorage.getItem(k):mem[k];return s?JSON.parse(s):d}catch(e){return d}}
 function sv(k,o){var s=JSON.stringify(o);try{if(lsOk)localStorage.setItem(k,s);else mem[k]=s}catch(e){mem[k]=s}}
-var APP_VER='2.3.1';
+var APP_VER='2.3.2';
 var S=ld('tbu_s',{th:'light',bgc:'',tc:'',tcc:'',seenV:'',std:'126',vat:20,fszn:34,bgs:0.6,st:{},bv:0,s96:'660',s98:'540',fs:16,ff:'sys',mw:0,pad:1});
 function save(){sv('tbu_s',S)}
 var TH_LIST=[
@@ -1360,7 +1364,8 @@ function vBA(m){$('ttl').textContent='Аббревиатуры';
 }
 
 var UPDATES=[
- {v:'2.3.1',d:'21.12.2026',now:true,items:['Добавлен раздел «Аббревиатуры» в Конспект Бельского (4 раздела, формулы и термины из АББРЕВИАТУРРА_2.docx).','Обновлён кэш Service Worker до fik-v2.3.1 и версия приложения до 2.3.1.']},
+ {v:'2.3.2',d:'21.12.2026',now:true,items:['Добавлена кнопка «Поддержка в Telegram» в подвал приложения (@delovoy_michal).','Обновлён кэш Service Worker до fik-v2.3.2 и версия приложения до 2.3.2.']},
+ {v:'2.3.1',d:'21.12.2026',now:false,items:['Добавлен раздел «Аббревиатуры» в Конспект Бельского (4 раздела, формулы и термины из АББРЕВИАТУРРА_2.docx).','Обновлён кэш Service Worker до fik-v2.3.1 и версия приложения до 2.3.1.']},
  {v:'2.3',d:'21.12.2026',now:false,items:[
   '14 тем оформления: 7 светлых (Светлая, Белая, Сепия, Мятная, Небесная, Лавандовая, Пудровая) и 7 тёмных (Тёмная, Чёрная OLED, Полуночная, Графитовая, Изумрудная, Сливовая, Кофейная).',
   'Свой цвет фона через палитру: автоматическое определение светлого или тёмного режима и расчёт оттенков карточек, таблиц и границ.',
